@@ -14,9 +14,7 @@ COLUMNS_HELP = "One Polytec TXT file per scan point. The files are not modified.
 
 def _context_input(form_file, source: str) -> tuple[dict | None, str | None]:
     """Return (context, error).  The JSON box is editable: a change makes the build out of date (consistency check)."""
-    if source == "Example (CLT10-4-3 lab form facts)":
-        base = ctxmod.example_context()
-    elif source == "From the lab form (.docx)" and form_file is not None:
+    if source == "From the lab form (.docx)" and form_file is not None:
         from vibro_ifc import lab_form
 
         base = ctxmod.from_form(lab_form.read_form(form_file.getvalue()))
@@ -446,7 +444,7 @@ def render() -> None:
     with_ifc = st.radio("Mode", ["With IFC (match and link)", "Without IFC (records only)"], horizontal=True) == "With IFC (match and link)"
     txt_files = st.file_uploader("Polytec TXT files (one per scan point)", type=["txt"], accept_multiple_files=True, help=COLUMNS_HELP)
     ifc_file = st.file_uploader("IFC model", type=["ifc"]) if with_ifc else None
-    source = st.radio("Context", ["Example (CLT10-4-3 lab form facts)", "From the lab form (.docx)", "Empty (fill in below)"], horizontal=True)
+    source = st.radio("Context", ["From the lab form (.docx)", "Empty (fill in below)"], horizontal=True)
     form_file = st.file_uploader("Lab form (.docx)", type=["docx"]) if source == "From the lab form (.docx)" else None
     ctx, err = _context_input(form_file, source)
     if err:
@@ -471,8 +469,6 @@ def render() -> None:
                              "Without this, several passing elements leave the link to a person. The context match is always reported either way.")
         if ctx is not None:
             ctx = {**ctx, "registration": {**(ctx.get("registration") or {}), "use_context_match": use_cm}}
-    if source.startswith("Example"):
-        st.caption("The example holds the facts of the CLT10-4-3 test. For another test use its lab form, or the facts will be wrong.")
     txt = {f.name: f.getvalue() for f in txt_files}
     ifc_bytes = ifc_file.getvalue() if ifc_file is not None else None
     ifc_name = ifc_file.name if ifc_file is not None else None
@@ -633,7 +629,7 @@ def render() -> None:
                         st.session_state["v07"] = {**state, "result": new, "zip": pipeline.to_zip(new)}
                         st.rerun()
     with t3:
-        st.caption(f"Checked against: {result['validation'].get('profile', 'DCTAP v0.7 (s3_dctap.csv)')}. Flat shapes derived from the NFDI4Ing profile; the file-layout shapes are applied next to it.")
+        st.caption(f"Checked against: {result['validation'].get('profile', 'NFDI4Ing variant v0.7')}. Flat shapes derived from the NFDI4Ing profile; the file-layout shapes are applied next to it.")
         st.write(f"Shapes checked: {', '.join(val['groups'])}; nodes checked: {val['nodes_checked']}. M missing is a violation, R missing is a warning, O is not reported; a field declared absent or unresolved in the campaign record is shown as declared.")
         st.dataframe(pd.DataFrame(val["results"] or [{"severity": "none"}]), use_container_width=True, hide_index=True)
         if result["with_ifc"]:

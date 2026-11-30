@@ -1,7 +1,6 @@
 """The laboratory context of a test (specimen, rooms, excitation, conditions, sensors, method, registration).
 
-Facts come from the lab form or from a context file.  The example context holds the facts of the
-CLT10-4-3 test as the lab form states them; it must not be used for another test.
+Facts come from the lab form or are typed in.
 """
 from __future__ import annotations
 
@@ -17,27 +16,6 @@ def empty_context() -> dict[str, Any]:
             "activity": {"description": None, "ended": None, "responsible": None}, "specimen": None, "rooms": [], "excitation": None, "conditions": {},
             "sensors": [], "procedure": {"description": None, "conformsTo": [], "parameters": []},
             "registration": dict(REGISTRATION_DEFAULT), "field_states": {}}
-
-
-def example_context() -> dict[str, Any]:
-    ctx = empty_context()
-    ctx.update({
-        "creator": "Peter Perivoitos", "temporal": "2024/2025", "spatial": "ZFB HfT Stuttgart", "conformsTo": ["DIN EN ISO 10140-1"],
-        "activity": {"description": "Test rig Wandpruefstand; own survey (Eigene Messung)", "ended": None, "responsible": "Peter Perivoitos"},
-        "specimen": {"title": "CLT wall CLT10-4-3", "ifc_class": "IfcWall", "width_m": 4.13, "height_m": 2.75, "thickness_m": 0.416, "area_mass_kg_m2": 87.865,
-                     "layers": [{"title": "Plaster", "thickness_mm": 6}, {"title": "Insulation", "thickness_mm": 240}, {"title": "CLT", "thickness_mm": 100},
-                                {"title": "Plank", "thickness_mm": 40}, {"title": "Plank", "thickness_mm": 30}]},
-        "rooms": [{"title": "Sender room (Senderaum)", "volume_m3": 74.2}, {"title": "Receiving room (Empfangsraum)", "volume_m3": 54.6}],
-        "excitation": {"description": "Airborne excitation by loudspeaker with pink noise (lab form); the file names say 'Shaker', so the type is unresolved"},
-        "conditions": {"temperature_c": 20.2, "humidity_pct": 27.3, "pressure_hpa": 974.6},
-        "sensors": [{"title": "3D scanning laser Doppler vibrometer", "description": "Polytec export, signal 'Vib 3D'"},
-                    {"title": "Force reference (Ref1)", "description": "Reference channel of the exported transfer function"},
-                    {"title": "Nor 850 system", "description": "Measuring system named in the lab form"}],
-        "procedure": {"description": "FFT transfer function, velocity per force, H1 estimator, reference channel Ref1 (signal header of the export). Averages, window and phase convention are not stated in the lab form.",
-                      "conformsTo": ["DIN EN ISO 10140-1"], "parameters": []},
-        "field_states": {"dct:license": "absent", "prov:endedAtTime": "absent"},
-    })
-    return ctx
 
 
 def _num(text: Any) -> float | None:

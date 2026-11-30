@@ -1,10 +1,9 @@
 """Validation of v0.7 records against the NFDI4Ing variant of the profile.
 
-Master: profile/v0.7/shapes_nfdi4ing.ttl (NFDI4Ing-style SHACL, 13 named shapes).  Checks use the flat shapes derived from it,
+Master: profile/v0.7/shapes_nfdi4ing.ttl (NFDI4Ing-style SHACL, named shapes).  Checks use the flat shapes derived from it,
 profile/v0.7/shapes_flat_validation.ttl (one result per field at its own level; the file-layout shapes and the reused SPDX
-Checksum constraints are included).  The table profile/v0.7/s3_dctap.csv stays as the readable view: it gives the group of a
-row (core, lab, association; only the groups whose nodes are present are checked) and the levels shown in the attribute tables.
-build_shapes() (DCTAP table -> SHACL, the DCTAP variant) is kept for reference.
+Checksum constraints are included).  The table profile/v0.7/property_levels.csv lists each property with its level and its group
+(core, lab, association; only the groups whose nodes are present are checked); the levels are also shown in the attribute tables.
 M = mandatory (Violation), R = recommended (Warning), O = optional (Info). An R row may be declared absent or unresolved in the
 campaign record (ex:fieldState); such a result is reported as declared and is not a warning (FR-7)."""
 from __future__ import annotations
@@ -13,67 +12,20 @@ import csv
 from pathlib import Path
 from typing import Any
 
-from rdflib import BNode, Graph, Literal, Namespace, RDF, URIRef, XSD
-from rdflib.collection import Collection
+from rdflib import Graph, Namespace, RDF, URIRef
 
-from vibro_ifc.v07.constants import BASE, GLOBALID_PATTERN, compact, expand
+from vibro_ifc.v07.constants import compact, expand
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
-TABLE = Path(__file__).resolve().parents[2] / "profile" / "v0.7" / "s3_dctap.csv"
+TABLE = Path(__file__).resolve().parents[2] / "profile" / "v0.7" / "property_levels.csv"
 FLAT = Path(__file__).resolve().parents[2] / "profile" / "v0.7" / "shapes_flat_validation.ttl"
 PROFILE = "NFDI4Ing variant v0.7 (shapes_nfdi4ing.ttl)"
 _FLAT_CACHE: list[Graph] = []
-SEVERITY = {"M": SH.Violation, "R": SH.Warning, "O": SH.Info}
-
-
-def shape_iri(name: str) -> URIRef:
-    return URIRef(BASE + "shape/" + name)
 
 
 def read_table(path: Path = TABLE) -> list[dict[str, str]]:
     with open(path, newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
-
-
-def build_shapes(groups: set[str], table: list[dict[str, str]] | None = None) -> Graph:
-    g = Graph()
-    g.bind("sh", SH)
-    for row in table or read_table():
-        if row["group"] not in groups:
-            continue
-        node = shape_iri(row["shapeID"])
-        g.add((node, RDF.type, SH.NodeShape))
-        ps = BNode()
-        g.add((node, SH.property, ps))
-        path = URIRef(expand(row["propertyID"]))
-        g.add((ps, SH.path, path))
-        level = row["level"]  # extension column: M / R / O
-        g.add((ps, SH.severity, SEVERITY[level]))
-        if level in ("M", "R"):
-            g.add((ps, SH.minCount, Literal(1)))
-        if row["repeatable"].upper() != "TRUE":
-            g.add((ps, SH.maxCount, Literal(1)))
-        kind, dtypes = row["valueNodeType"], [d for d in row["valueDataType"].split("|") if d]
-        if kind == "IRI":
-            g.add((ps, SH.nodeKind, SH.IRI))
-        elif row["valueConstraintType"] == "pattern":
-            g.add((ps, SH.datatype, XSD.string))
-            g.add((ps, SH.pattern, Literal(GLOBALID_PATTERN if row["valueConstraint"] == "GLOBALID" else row["valueConstraint"])))
-        elif len(dtypes) == 1:
-            g.add((ps, SH.datatype, URIRef(expand(dtypes[0]))))
-        elif dtypes:
-            alt = BNode()
-            Collection(g, alt, [_dt(URIRef(expand(d)), g) for d in dtypes])
-            g.add((ps, SH["or"], alt))
-        # valueShape: the referenced shape is attached to those nodes by their type (infer_roles), so each result names its own node
-        g.add((ps, SH.message, Literal(f"{row['shapeID']}: {row['propertyID']} ({level})")))
-    return g
-
-
-def _dt(datatype: URIRef, g: Graph) -> BNode:
-    b = BNode()
-    g.add((b, SH.datatype, datatype))
-    return b
 
 
 # ---------------------------------------------------------------------------------- roles
