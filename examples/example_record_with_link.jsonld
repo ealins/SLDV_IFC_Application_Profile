@@ -1011,7 +1011,7 @@
           "rdfs:label": "vibro_ifc matcher",
           "schema:softwareVersion": "0.7",
           "schema:url": {
-            "@id": "https://github.com/ealins/ifc-acoustic-lifecycle-assesment"
+            "@id": "https://github.com/ealins/SLDV_IFC_Application_Profile"
           },
           "dct:creator": {
             "@id": "https://orcid.org/0009-0004-5372-5504"
@@ -1364,7 +1364,7 @@
           "rdfs:label": "vibro_ifc matcher",
           "schema:softwareVersion": "0.7",
           "schema:url": {
-            "@id": "https://github.com/ealins/ifc-acoustic-lifecycle-assesment"
+            "@id": "https://github.com/ealins/SLDV_IFC_Application_Profile"
           },
           "dct:creator": {
             "@id": "https://orcid.org/0009-0004-5372-5504"
@@ -1717,7 +1717,7 @@
           "rdfs:label": "vibro_ifc matcher",
           "schema:softwareVersion": "0.7",
           "schema:url": {
-            "@id": "https://github.com/ealins/ifc-acoustic-lifecycle-assesment"
+            "@id": "https://github.com/ealins/SLDV_IFC_Application_Profile"
           },
           "dct:creator": {
             "@id": "https://orcid.org/0009-0004-5372-5504"
@@ -2070,7 +2070,7 @@
           "rdfs:label": "vibro_ifc matcher",
           "schema:softwareVersion": "0.7",
           "schema:url": {
-            "@id": "https://github.com/ealins/ifc-acoustic-lifecycle-assesment"
+            "@id": "https://github.com/ealins/SLDV_IFC_Application_Profile"
           },
           "dct:creator": {
             "@id": "https://orcid.org/0009-0004-5372-5504"
@@ -2423,7 +2423,7 @@
           "rdfs:label": "vibro_ifc matcher",
           "schema:softwareVersion": "0.7",
           "schema:url": {
-            "@id": "https://github.com/ealins/ifc-acoustic-lifecycle-assesment"
+            "@id": "https://github.com/ealins/SLDV_IFC_Application_Profile"
           },
           "dct:creator": {
             "@id": "https://orcid.org/0009-0004-5372-5504"

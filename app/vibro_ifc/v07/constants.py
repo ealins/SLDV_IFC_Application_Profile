@@ -29,7 +29,7 @@ CONTEXT = {
 # The tool that writes links (software agent of the registration activity): name, version, home and author.
 TOOL_NAME = "vibro_ifc matcher"
 TOOL_VERSION = "0.7"
-TOOL_URL = "https://github.com/ealins/ifc-acoustic-lifecycle-assesment"   # home of the code; no release or DOI yet
+TOOL_URL = "https://github.com/ealins/SLDV_IFC_Application_Profile"   # home of the code; no release or DOI yet
 TOOL_AUTHOR = "https://orcid.org/0009-0004-5372-5504"                    # ORCID of the author, who agrees to be named
 
 # Units and quantity kinds. QUDT has no unit M-PER-SEC-N; the coherent SI unit s/kg (same dimension as (m/s)/N) is unit:SEC-PER-KiloGM, checked at qudt.org.

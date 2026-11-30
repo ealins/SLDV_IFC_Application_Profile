@@ -2,7 +2,7 @@
 
 A web page that builds and checks metadata records for measurements of a scanning laser Doppler vibrometer (SLDV), and, if an IFC building model is supplied, links the measurements to the building element they belong to.
 
-**Open the page:** https://ealins.github.io/ifc-acoustic-lifecycle-assesment/
+**Open the page:** https://ealins.github.io/SLDV_IFC_Application_Profile/
 
 It runs in the browser (Streamlit on Pyodide, via stlite). The first start takes about a minute, because Python and its packages are loaded from public servers (cdn.jsdelivr.net, pypi.org). Chrome or Edge is recommended. Files chosen on the page are read in the browser and are not uploaded.
 
