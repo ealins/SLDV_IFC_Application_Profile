@@ -38,7 +38,41 @@ CLASS_TERM = {
     "Link (selected point) > Building element > Building model": "oa:State",
     "Link (selected point) > Producing activity (registration)": "prov:Activity, m4i:ProcessingStep",
     "Link (selected point) > Producing activity (registration) > Agent": "prov:SoftwareAgent",
+    "Link (selected point) > Producing activity (registration) > Procedure (registration)": "m4i:Method",
+    "Link (selected point) > Producing activity (registration) > Procedure (registration) > Parameter (registration)": "m4i:NumericalVariable",
 }
+
+# How each class hangs in the S2 tree: what it depends on and the property that connects them (S2, relationships table).
+RELATION = {
+    "Campaign record > Producing activity (test)": ("Campaign record", "prov:wasGeneratedBy"),
+    "Campaign record > Producing activity (test) > Specimen": ("Producing activity (test)", "m4i:investigates"),
+    "Campaign record > Producing activity (test) > Room": ("Producing activity (test)", "prov:used"),
+    "Campaign record > Producing activity (test) > Excitation": ("Producing activity (test)", "dct:hasPart"),
+    "Campaign record > Producing activity (test) > Condition": ("Producing activity (test)", "dct:hasPart"),
+    "Campaign record > Producing activity (test) > Agent": ("Producing activity (test)", "prov:wasAssociatedWith"),
+    "Measurement (selected point)": ("Campaign record", "^dcat:inSeries"),
+    "Measurement (selected point) > Observed property": ("Measurement", "sosa:observedProperty"),
+    "Measurement (selected point) > Data file": ("Measurement", "sosa:hasResult"),
+    "Measurement (selected point) > Sensor": ("Measurement", "sosa:madeBySensor"),
+    "Measurement (selected point) > Procedure": ("Measurement", "sosa:usedProcedure"),
+    "Measurement (selected point) > Procedure > Parameter": ("Procedure", "m4i:hasParameter"),
+    "Link (selected point)": ("Measurement", "oa:hasBody"),
+    "Link (selected point) > Building element": ("Link", "oa:hasTarget, oa:hasSource"),
+    "Link (selected point) > Building element > Building model": ("Building element", "dct:isPartOf"),
+    "Link (selected point) > Producing activity (registration)": ("Link", "prov:wasGeneratedBy"),
+    "Link (selected point) > Producing activity (registration) > Agent": ("Producing activity (registration)", "prov:wasAssociatedWith"),
+    "Link (selected point) > Producing activity (registration) > Procedure (registration)": ("Producing activity (registration)", "m4i:realizesMethod"),
+    "Link (selected point) > Producing activity (registration) > Procedure (registration) > Parameter (registration)": ("Procedure (registration)", "m4i:hasParameter"),
+}
+
+
+def depends_on(path: str) -> str:
+    """'Producing activity (test), by prov:used (PROV-O)': what the class hangs under and the property that connects them."""
+    if path not in RELATION:
+        return ""
+    parent, prop = RELATION[path]
+    return f"{parent}, by {', '.join(f'{t.strip()} ({vocabulary_of(t.strip())})' for t in prop.split(','))}"
+
 
 
 def vocabulary_of(term: str) -> str:
@@ -79,6 +113,8 @@ HIERARCHY = [
     "Link (selected point) > Building element > Building model",
     "Link (selected point) > Producing activity (registration)",
     "Link (selected point) > Producing activity (registration) > Agent",
+    "Link (selected point) > Producing activity (registration) > Procedure (registration)",
+    "Link (selected point) > Producing activity (registration) > Procedure (registration) > Parameter (registration)",
 ]
 
 
@@ -240,11 +276,23 @@ class View:
         if l is None:
             return self.link_rows(index)[:1]
         act = self.one(l, "prov:wasGeneratedBy")
-        meth = self.one(act, "m4i:realizesMethod")
-        tol = next((self.qty(p) for p in self.many(meth, "m4i:hasParameter") if "position" in (self.label(p) or "").lower()), None)
-        return [self.row("Registration (method)", self.text(meth, "dct:description"), "Activity", "m4i:realizesMethod"),
-                self.row("Position tolerance", tol, "Procedure", "m4i:hasParameter"),
-                self.row("End time", self.text(act, "prov:endedAtTime"), "Activity", "prov:endedAtTime")]
+        return [self.row("End time", self.text(act, "prov:endedAtTime"), "Activity", "prov:endedAtTime"),
+                self.row("Realizes (procedure)", self.text(self.one(act, "m4i:realizesMethod"), "dct:description") and "see Procedure", "Activity", "m4i:realizesMethod")]
+
+    def registration_procedure(self, index):
+        l = self.link(index)
+        if l is None:
+            return self.link_rows(index)[:1]
+        meth = self.one(self.one(l, "prov:wasGeneratedBy"), "m4i:realizesMethod")
+        return [self.row("Description", self.text(meth, "dct:description"), "Procedure", "dct:description")]
+
+    def registration_parameter(self, index):
+        l = self.link(index)
+        if l is None:
+            return self.link_rows(index)[:1]
+        meth = self.one(self.one(l, "prov:wasGeneratedBy"), "m4i:realizesMethod")
+        return [self.row(self.label(p) or "Parameter", self.qty(p), "Parameter", "m4i:hasNumericalValue") for p in sorted(self.many(meth, "m4i:hasParameter"), key=str)] \
+            or [self.row("Parameters", None, "Parameter", "m4i:hasNumericalValue")]
 
     def registration_agent(self, index):
         l = self.link(index)
@@ -384,6 +432,8 @@ def rows_for(view: View, path: str, index: int) -> list[dict[str, str]]:
         L + " > Building element > Building model": view.building_model,
         R: view.registration_activity,
         R + " > Agent": view.registration_agent,
+        R + " > Procedure (registration)": view.registration_procedure,
+        R + " > Procedure (registration) > Parameter (registration)": view.registration_parameter,
     }
     return table[path]() if path in table else point[path](index)
 

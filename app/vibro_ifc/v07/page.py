@@ -423,17 +423,19 @@ def _attribute_explorer(result: dict) -> None:
     cur = cur if cur in opts else opts[0]
     c1.markdown(f"Point: **P{cur:03d}**")
     c1.caption("Chosen in the point selector above the 3D view.")
-    path = c2.selectbox("Class (hierarchy of the domain model)", attrs.HIERARCHY)
+    path = c2.selectbox("Class (S2 dependency tree)", attrs.HIERARCHY)
     view = attrs.View(result, result.get("graph") or __import__("vibro_ifc.v07.evaluate", fromlist=["x"]).graph_of(result))
     rows = attrs.rows_for(view, path, cur)
     df = pd.DataFrame(rows)
     cols = [c for c in ("Class", "Attribute", "Vocabulary", "Property", "Value", "Level", "State") if c in df.columns]
     terms = attrs.class_terms(path)
-    if terms:
-        c2.markdown(f"Class term: **{terms}**")
+    name = path.rsplit(" > ", 1)[-1]
+    info = ([f"Depends on: {attrs.depends_on(path)}"] if attrs.depends_on(path) else []) + ([f"Vocabulary class {terms} selected for {name}"] if terms else [])
+    if info:
+        c2.markdown("  \n".join(info))
     used = [v for v in dict.fromkeys(df["Vocabulary"]) if v] if "Vocabulary" in df.columns else []
     if used:
-        c2.caption("Vocabularies used for the attributes below: " + ", ".join(used) + ". The class term is the type of the node; its attributes can come from other vocabularies, for example the link to the producing activity is a PROV-O property.")
+        c2.caption("Vocabularies used for the attributes below: " + ", ".join(used) + ". The vocabulary class is the class the profile takes for this S2 class; its attributes can come from other vocabularies, for example the link to the producing activity is a PROV-O property.")
     st.dataframe(df[cols], use_container_width=True, hide_index=True, height=min(60 + 35 * len(df), 520))
     st.caption("Vocabulary and Property name the vocabulary term that carries the attribute, for example PROV-O: prov:wasGeneratedBy. Level is from the description set (S3): M mandatory, R recommended, O optional. State: present, declared absent (a field the record declares absent) or missing.")
 
