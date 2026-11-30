@@ -22,6 +22,7 @@ IFC (Industry Foundation Classes) is the open file format for building models. T
 | Check | SHACL validation per record. Each property has a level: M (mandatory, a missing value is a violation), R (recommended, a warning) or O (optional, information). A recommended field can be declared absent, so a known gap raises no warning |
 | Evaluate | Runs eight competency questions as SPARQL queries on the records (CQ1 to CQ8); questions that need a link are reported as not applicable without an IFC model. A change test alters one input at a time on copies and shows whether the digests and the fingerprint detect it |
 | View | 3D view of the scan points with the level of the frequency response, the matched element and the specimen outline |
+| Guide | A short guide at the end of the tabs: how the level in dB is calculated from the frequency response, with the formulas and how to read the plots |
 | Output | A zip with the records, links, reports and manifest; the evaluation report as JSON |
 
 Limits:

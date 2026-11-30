@@ -15,6 +15,39 @@ from vibro_ifc.v07.records import point_name
 
 UNITS = {"M": "m", "MilliM": "mm", "KiloGM-PER-M2": "kg/m²", "M3": "m³", "DEG_C": "°C", "PERCENT_RH": "% rh", "HectoPA": "hPa", "HZ": "Hz", "UNITLESS": "", "SEC-PER-KiloGM": "s/kg"}
 
+VOCABULARY = {"dct": "DCMI Terms", "dcat": "DCAT", "sosa": "SOSA", "prov": "PROV-O", "m4i": "Metadata4Ing", "qudt": "QUDT", "oa": "Web Annotation", "geo": "GeoSPARQL",
+              "spdx": "SPDX", "csvw": "CSVW", "schema": "schema.org", "bsdd": "bSDD (IFC)", "ifc": "bSDD (IFC)", "mat": "BIMERR materials", "rdf": "RDF", "rdfs": "RDFS", "ex": "Own term (profile)"}
+
+# The class term of each node of the domain model and the vocabulary it comes from.
+CLASS_TERM = {
+    "Metadata record": "dcat:DatasetSeries",
+    "Metadata record > Producing activity": "prov:Activity",
+    "Metadata record > Producing activity > Specimen": "sosa:Sample",
+    "Metadata record > Producing activity > Rooms": "sosa:FeatureOfInterest",
+    "Metadata record > Producing activity > Excitation and conditions": "sosa:Actuation, sosa:Observation",
+    "Metadata record > Producing activity > Sensors": "sosa:Sensor",
+    "Metadata record > Producing activity > Method": "m4i:Method",
+    "Measurement (selected point)": "dcat:Dataset",
+    "Measurement (selected point) > Data file": "dcat:Distribution",
+    "Link (selected point)": "oa:Annotation",
+    "Link (selected point) > Building element and model": "oa:SpecificResource, oa:State",
+}
+
+
+def vocabulary_of(term: str) -> str:
+    """Vocabulary name of a prefixed term such as prov:wasGeneratedBy."""
+    return VOCABULARY.get(term.lstrip("^").partition(":")[0], "")
+
+
+def _prop_cell(prop: str) -> str:
+    return prop[1:] + " (inverse)" if prop.startswith("^") else prop
+
+
+def class_terms(path: str) -> str:
+    """The class terms of a node of the domain model, each with its vocabulary: 'prov:Activity (PROV-O)'."""
+    return ", ".join(f"{t} ({vocabulary_of(t)})" for t in CLASS_TERM.get(path, "").split(", ") if t)
+
+
 HIERARCHY = [
     "Overview",
     "Metadata record",
@@ -81,11 +114,12 @@ class View:
 
     def row(self, attr, value, shape, prop):
         level = self.lv.get((shape, prop), "")
+        voc = {"Vocabulary": vocabulary_of(prop), "Property": _prop_cell(prop)}
         if prop in self.states and shape == "Campaign":
-            return {"Attribute": attr, "Value": "-", "Level": level, "State": f"declared {self.states[prop]}"}
+            return {"Attribute": attr, **voc, "Value": "-", "Level": level, "State": f"declared {self.states[prop]}"}
         if value in (None, "", []):
-            return {"Attribute": attr, "Value": "-", "Level": level, "State": "missing" if level in ("M", "R") else "not stated"}
-        return {"Attribute": attr, "Value": value if isinstance(value, str) else str(value), "Level": level, "State": "present"}
+            return {"Attribute": attr, **voc, "Value": "-", "Level": level, "State": "missing" if level in ("M", "R") else "not stated"}
+        return {"Attribute": attr, **voc, "Value": value if isinstance(value, str) else str(value), "Level": level, "State": "present"}
 
     # -- the point nodes
     def point(self, index: int):
@@ -128,7 +162,7 @@ class View:
     def specimen(self):
         a = self._activity()
         sp = next((u for u in self.many(a, "m4i:investigates") + self.many(a, "prov:used") if (u, None, URIRef(expand("sosa:Sample"))) in self.g), None)
-        rows = [{"Attribute": "Title", "Value": self.label(sp) or "-", "Level": "", "State": "present" if sp else "missing"},
+        rows = [{"Attribute": "Title", "Vocabulary": "DCMI Terms", "Property": "dct:title", "Value": self.label(sp) or "-", "Level": "", "State": "present" if sp else "missing"},
                 self.row("Length (width)", self.qty(self.one(sp, "bsdd:Length")), "Specimen", "bsdd:Length"),
                 self.row("Height", self.qty(self.one(sp, "bsdd:Height")), "Specimen", "bsdd:Height"),
                 self.row("Breadth (thickness)", self.qty(self.one(sp, "bsdd:Width")), "Specimen", "bsdd:Width")]
@@ -144,7 +178,7 @@ class View:
     def rooms(self):
         a = self._activity()
         rooms = [u for u in self.many(a, "prov:used") if (u, None, URIRef(expand("sosa:FeatureOfInterest"))) in self.g]
-        return [{"Attribute": self.label(r) or "Room", "Value": self.qty(self.one(r, "qudt:quantityValue")) or "-", "Level": self.lv.get(("Room", "qudt:quantityValue"), ""), "State": "present"} for r in sorted(rooms, key=str)] \
+        return [{"Attribute": self.label(r) or "Room", "Vocabulary": "QUDT", "Property": "qudt:quantityValue", "Value": self.qty(self.one(r, "qudt:quantityValue")) or "-", "Level": self.lv.get(("Room", "qudt:quantityValue"), ""), "State": "present"} for r in sorted(rooms, key=str)] \
             or [self.row("Rooms", None, "Room", "dct:title")]
 
     def excitation_conditions(self):
@@ -161,7 +195,7 @@ class View:
 
     def sensors(self):
         ss = sorted(set(self.g.objects(None, URIRef(expand("sosa:madeBySensor")))), key=str)
-        return [{"Attribute": self.label(s) or "Sensor", "Value": self.text(s, "dct:description") or "-", "Level": self.lv.get(("Sensor", "dct:title"), ""), "State": "present"} for s in ss] or [self.row("Sensors", None, "Sensor", "dct:title")]
+        return [{"Attribute": self.label(s) or "Sensor", "Vocabulary": "DCMI Terms", "Property": "dct:description", "Value": self.text(s, "dct:description") or "-", "Level": self.lv.get(("Sensor", "dct:title"), ""), "State": "present"} for s in ss] or [self.row("Sensors", None, "Sensor", "dct:title")]
 
     def method(self, proc=None):
         proc = proc or next(iter(self.g.objects(None, URIRef(expand("sosa:usedProcedure")))), None)
@@ -216,7 +250,7 @@ class View:
                        "none": "none: no element passes the size and position check (Match tab)"}.get(m["status"], "none")
                 if m["status"] == "locked" and n is not None and pos.get("on_face") and not pos["on_face"][n]:
                     why = "none: this point is not on the face of the locked element"
-            return [{"Attribute": "Link", "Value": why, "Level": "O", "State": "not stated"}]
+            return [{"Attribute": "Link", "Vocabulary": "Web Annotation", "Property": "oa:Annotation", "Value": why, "Level": "O", "State": "not stated"}]
         el = self.one(self.one(l, "oa:hasTarget"), "oa:hasSource")
         act = self.one(l, "prov:wasGeneratedBy")
         meth = self.one(act, "m4i:realizesMethod")

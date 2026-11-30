@@ -343,13 +343,13 @@ def _figure(result: dict, ifc_bytes: bytes | None, channel: str, f_from: float, 
         scene_extra = dict(xaxis=dict(range=rx), yaxis=dict(range=ry), zaxis=dict(range=rz), aspectmode="manual",
                            aspectratio=dict(x=1.0, y=span[1] / span[0], z=span[2] / span[0]))
     fig.update_layout(
-        height=860, margin=dict(l=0, r=0, t=10, b=0), hoverlabel=dict(align="left"), legend=dict(orientation="h", y=0.27),
+        height=930, margin=dict(l=0, r=0, t=10, b=150), hoverlabel=dict(align="left"), legend=dict(orientation="h", y=0.27),
         scene=dict(aspectmode="data", xaxis_title=("Wall x (m), width" if noifc else "IFC x (m)"), yaxis_title=("Wall y (m), thickness" if noifc else "IFC y (m)"), zaxis_title=("Wall z (m), height" if noifc else "IFC z (m)"), camera=dict(eye=dict(x=0.35, y=-1.6, z=0.45) if setting else dict(x=0.0, y=-2.1, z=0.35), up=dict(x=0, y=0, z=1))),
         xaxis=dict(type=axis, title="Frequency (Hz)", range=[np.log10(max(f_from, 1e-3)), np.log10(max(f_to, 1e-3))] if axis == "log" else [float(f_from), float(f_to)]), yaxis=dict(title=f"{channel} level (dB)"),
-        updatemenus=[dict(type="buttons", direction="left", x=0.0, y=-0.02, xanchor="left", yanchor="top", showactive=False, buttons=[
+        updatemenus=[dict(type="buttons", direction="left", x=0.0, y=-0.13, xanchor="left", yanchor="top", pad=dict(t=6), showactive=False, buttons=[
             dict(label="Play sweep", method="animate", args=[None, dict(frame=dict(duration=dur, redraw=True), transition=dict(duration=0), fromcurrent=True, mode="immediate")]),
             dict(label="Pause", method="animate", args=[[None], dict(frame=dict(duration=0, redraw=False), mode="immediate", transition=dict(duration=0))])])],
-        sliders=[dict(active=idx.index(k0), x=0.18, len=0.8, y=-0.02, yanchor="top", currentvalue=dict(prefix="Frequency (Hz): "),
+        sliders=[dict(active=idx.index(k0), x=0.18, len=0.8, y=-0.13, yanchor="top", pad=dict(t=6), currentvalue=dict(prefix="Frequency (Hz): "),
                       steps=[dict(label=f"{freq[k]:.0f}", method="animate", args=[[f"{freq[k]:.0f}"], dict(mode="immediate", frame=dict(duration=0, redraw=True), transition=dict(duration=0))]) for k in idx])])
     if scene_extra:
         fig.update_scenes(**scene_extra)
@@ -427,14 +427,43 @@ def _attribute_explorer(result: dict) -> None:
     view = attrs.View(result, result.get("graph") or __import__("vibro_ifc.v07.evaluate", fromlist=["x"]).graph_of(result))
     rows = attrs.rows_for(view, path, cur)
     df = pd.DataFrame(rows)
-    cols = [c for c in ("Class", "Attribute", "Value", "Level", "State") if c in df.columns]
+    cols = [c for c in ("Class", "Attribute", "Vocabulary", "Property", "Value", "Level", "State") if c in df.columns]
+    terms = attrs.class_terms(path)
+    if terms:
+        c2.markdown(f"Class term: **{terms}**")
     st.dataframe(df[cols], use_container_width=True, hide_index=True, height=min(60 + 35 * len(df), 520))
-    st.caption("Level is from the description set (S3): M mandatory, R recommended, O optional. State: present, declared absent (a field the record declares absent) or missing.")
+    st.caption("Vocabulary and Property name the vocabulary term that carries the attribute, for example PROV-O: prov:wasGeneratedBy. Level is from the description set (S3): M mandatory, R recommended, O optional. State: present, declared absent (a field the record declares absent) or missing.")
 
 
 @st.cache_data(show_spinner=False)
 def _classes(ifc_bytes: bytes) -> dict:
     return viewdata.ifc_classes(ifc_bytes)
+
+
+def _guide() -> None:
+    """A short guide to the level (dB) shown in the 3D view and the spectrum."""
+    st.markdown("### How the level in dB is calculated")
+    st.markdown("**1. What the file gives.** Each scan point is one file. At every frequency *f* it holds, for the directions X, Y and Z, the real part and the imaginary part of the "
+                "frequency response *H*: the velocity divided by the force, in m/s per N (the file header reads \"H1 Geschwindigkeit / Kraft\"). *H* is given by the measurement; nothing is computed to obtain it.")
+    st.markdown("**2. Magnitude per direction.** The length of the complex value, for each direction *c* (X, Y or Z):")
+    st.latex(r"|H_c(f)| = \sqrt{\mathrm{Re}_c(f)^2 + \mathrm{Im}_c(f)^2}")
+    st.markdown("**3. All three directions (NORM).** The three magnitudes are combined like the length of a vector:")
+    st.latex(r"|H_{\mathrm{NORM}}(f)| = \sqrt{|H_X(f)|^2 + |H_Y(f)|^2 + |H_Z(f)|^2}")
+    st.markdown("**4. Level in decibels.** The magnitude is divided by a reference value and the result is turned into decibels (dB; 1 dB is a tenth of a bel). "
+                "The factor is 20 because *H* is an amplitude (velocity per force), not a power:")
+    st.latex(r"L_c(f) = 20 \cdot \log_{10}\!\left(\frac{|H_c(f)|}{H_{\mathrm{ref}}}\right)\ \mathrm{dB}\ \ (\mathrm{re}\ H_{\mathrm{ref}} = 1\ \mathrm{m/s/N})")
+    st.markdown("*c* is X, Y, Z or NORM. \"re\" means \"relative to\": the level is stated relative to the reference 1 m/s per N, written **dB re 1 m/s/N**. "
+                "The decibel has no physical unit, so the reference must always be written with the level.")
+    st.markdown("**Reading the number**")
+    st.table(pd.DataFrame({"Magnitude |H|": ["1 m/s/N", "0.1 m/s/N", "0.01 m/s/N", "0.001 m/s/N"], "Level": ["0 dB", "-20 dB", "-40 dB", "-60 dB"]}))
+    st.markdown("A value ten times smaller is 20 dB lower. The measured values are far below 1 m/s/N, so the levels are negative.")
+    st.markdown("**What the plots show**")
+    st.markdown("- **Colour of a point in the 3D view:** the level of that point at the chosen frequency, for the selected component (NORM, X, Y or Z).\n"
+                "- **Orange curve:** the level of the selected point over all frequencies; diamonds mark its peaks.\n"
+                "- **Blue curve:** the mean of the dB values of the points on the face at each frequency. It is a mean of levels, not the level of the mean magnitude.\n"
+                "- **Red line:** the frequency shown in the 3D view; it moves with the sweep or the frequency slider.")
+    st.caption("Source: the definition of a level in dB (20 lg of an amplitude ratio, with the reference stated) is in the NIST Guide to the SI, section 8.7. "
+               "A frequency response function is the ratio of two spectra (Di Maio et al., 2021, pp. 4-5). The reference 1 m/s/N is the choice made in this app.")
 
 
 def render() -> None:
@@ -512,9 +541,9 @@ def render() -> None:
     if result["excluded"]:
         st.warning("Files not used: " + "; ".join(f"{k}: {v}" for k, v in result["excluded"].items()))
     if result["with_ifc"]:
-        t1, t2, t3, te, t4 = st.tabs(["3D view", "Match", "SHACL (M/R/O)", "Evaluation", "Records"])
+        t1, t2, t3, te, t4, tg = st.tabs(["3D view", "Match", "SHACL (M/R/O)", "Evaluation", "Records", "Guide"])
     else:                                         # a virtual wall has nothing to match: no Match tab
-        t1, t3, te, t4 = st.tabs(["3D view", "SHACL (M/R/O)", "Evaluation", "Records"])
+        t1, t3, te, t4, tg = st.tabs(["3D view", "SHACL (M/R/O)", "Evaluation", "Records", "Guide"])
         t2 = None
     with t1:
         f = result["points"][0].freq
@@ -530,6 +559,7 @@ def render() -> None:
         def step_pt(d: int) -> None:
             st.session_state["v07_pt"] = opts[(opts.index(st.session_state["v07_pt"]) + d) % len(opts)]
         slot = st.container()
+        zoom = st.container()
         sel = st.session_state["v07_pt"]
         full = (float(f[0]), float(f[-1]))
         cur = st.session_state.get("v07_rng")
@@ -537,6 +567,21 @@ def render() -> None:
             st.session_state["v07_rng"] = full
         allv = np.array([p.levels_db()[st.session_state.get("v07_ch", "NORM")] for p in pts])
         x1, x2, x3, x4, x5 = st.columns(5)
+        def zoom_by(factor: float) -> None:
+            lo, hi = st.session_state["v07_rng"]
+            mid, half = (lo + hi) / 2, max((hi - lo) / 2 * factor, step)
+            new_lo = max(full[0], mid - half)
+            new_hi = min(full[1], mid + half)
+            new_lo = full[0] + round((new_lo - full[0]) / step) * step
+            new_hi = full[0] + round((new_hi - full[0]) / step) * step
+            if new_hi - new_lo >= step:
+                st.session_state["v07_rng"] = (new_lo, new_hi)
+        with zoom:
+            z1, z2, z3, z4 = st.columns([8, 1, 1, 1])
+            lo_hi = z1.slider("Frequency zoom (Hz): drag the two ends to zoom the spectrum; the sweep plays over this range", full[0], full[1], key="v07_rng", step=step)
+            z2.button("Zoom in", on_click=zoom_by, args=(0.5,), help="Halve the frequency range around its centre.")
+            z3.button("Zoom out", on_click=zoom_by, args=(2.0,), help="Double the frequency range around its centre.")
+            z4.button("Full range", on_click=lambda: st.session_state.update(v07_rng=full), help="Reset the zoom to the whole measured range.")
         with x1.expander("Point", expanded=False):
             st.selectbox("Point", opts, key="v07_pt", format_func=lab)
             st.button("‹ Previous", on_click=step_pt, args=(-1,))
@@ -544,8 +589,6 @@ def render() -> None:
             show = "selected" if st.radio("Points shown", ["All points", "Selected only"]) == "Selected only" else "all"
             curve = {"The selected point": "selected", "All points": "all", "Hidden": "hidden"}[st.selectbox("Spectrum curves", ["The selected point", "All points", "Hidden"])]
         with x2.expander("Frequency", expanded=False):
-            lo_hi = st.slider("Range (Hz): zooms the spectrum and sets the sweep", full[0], full[1], key="v07_rng", step=step)
-            st.button("Full range", on_click=lambda: st.session_state.update(v07_rng=full), help="Reset the zoom to the whole measured range.")
             axis = st.radio("Frequency axis", ["log", "linear"], horizontal=True)
             n_sel = opts.index(sel)
             pk = _peaks(pts[n_sel].freq, allv[n_sel], lo_hi[0], lo_hi[1])
@@ -648,4 +691,6 @@ def render() -> None:
         pick = st.selectbox("Record", names)
         doc = result["docs"].get(pick) or result["links"].get(pick.replace("link: ", ""))
         st.json(doc, expanded=1)
+    with tg:
+        _guide()
     st.download_button("Download records, links, reports and manifest (zip)", state["zip"], file_name="vibro_v07_build.zip", mime="application/zip")
