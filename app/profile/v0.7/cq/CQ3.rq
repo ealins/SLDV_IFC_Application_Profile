@@ -1,0 +1,15 @@
+# CQ: CQ3
+# FR: FR-3
+# Question: What was observed, over which frequency range?
+# Expected: Observed property, range, step and unit
+# Rows: measurements
+# Required: property, start, end, step, unit
+# Classes: Measurement, Procedure, Data file, Column
+# Shapes: SLDVMeasurement, VibrationMeasurement, Procedure, Parameter, DataFile, Column
+SELECT ?m ?property ?start ?end ?step ?unit WHERE {
+  ?m a sosa:Observation, dcat:Dataset ; sosa:observedProperty ?property ; sosa:usedProcedure ?proc .
+  OPTIONAL { ?proc m4i:hasParameter ?a . ?a dct:title "Frequency start" ; m4i:hasNumericalValue ?start }
+  OPTIONAL { ?proc m4i:hasParameter ?b . ?b dct:title "Frequency end" ; m4i:hasNumericalValue ?end }
+  OPTIONAL { ?proc m4i:hasParameter ?s . ?s dct:title "Frequency step" ; m4i:hasNumericalValue ?step }
+  OPTIONAL { ?m sosa:hasResult/csvw:tableSchema/csvw:column ?col . ?col csvw:name "Real X" ; qudt:hasUnit ?unit }
+}

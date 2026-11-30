@@ -1,0 +1,19 @@
+# CQ: CQ7
+# FR: FR-9
+# Question: Under which laboratory conditions was each measurement made?
+# Expected: Specimen, rooms, excitation, ambient temperature, humidity and pressure, sensors and method
+# Rows: measurements
+# Required: specimen, rooms, excitation, temperature, humidity, pressure, sensors, method
+# Classes: Specimen, Room, Excitation, Condition, Sensor, Procedure
+# Shapes: Specimen, Room, Excitation, Condition, Sensor, Procedure
+SELECT ?m ?specimen ?excitation ?temperature ?humidity ?pressure ?method (COUNT(DISTINCT ?room) AS ?rooms) (COUNT(DISTINCT ?sensor) AS ?sensors) WHERE {
+  ?m a sosa:Observation, dcat:Dataset ; dcat:inSeries ?c ; sosa:usedProcedure ?method .
+  ?c prov:wasGeneratedBy ?a .
+  OPTIONAL { ?a m4i:investigates ?specimen . ?specimen a sosa:Sample }
+  OPTIONAL { ?a prov:used ?room . ?room a sosa:FeatureOfInterest }
+  OPTIONAL { ?a dct:hasPart ?x . ?x a sosa:Actuation ; dct:description ?excitation }
+  OPTIONAL { ?a dct:hasPart ?t . ?t sosa:observedProperty qk:Temperature ; sosa:hasSimpleResult ?temperature }
+  OPTIONAL { ?a dct:hasPart ?h . ?h sosa:observedProperty qk:RelativeHumidity ; sosa:hasSimpleResult ?humidity }
+  OPTIONAL { ?a dct:hasPart ?p . ?p sosa:observedProperty qk:AtmosphericPressure ; sosa:hasSimpleResult ?pressure }
+  OPTIONAL { ?m sosa:madeBySensor ?sensor }
+} GROUP BY ?m ?specimen ?excitation ?temperature ?humidity ?pressure ?method

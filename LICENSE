@@ -1,0 +1,10 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Ealin Sapkota
+
+The profile, its documentation and the examples in this repository are licensed under the
+Creative Commons Attribution 4.0 International License.
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The Python wheels in py/wheels are third-party packages distributed under their own licences,
+as stated in the metadata of each wheel.

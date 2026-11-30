@@ -1,0 +1,15 @@
+# CQ: CQ2
+# FR: FR-2
+# Question: How is each data file read?
+# Expected: Delimiter, header rows and columns per file
+# Rows: measurements
+# Required: delimiter, headerRows, columns
+# Classes: Data file
+# Shapes: DataFile, Dialect, Schema, Column
+SELECT ?d ?delimiter ?headerRows ?encoding (COUNT(DISTINCT ?col) AS ?columns) WHERE {
+  ?m a sosa:Observation, dcat:Dataset ; sosa:hasResult ?d .
+  OPTIONAL { ?d csvw:dialect/csvw:delimiter ?delimiter }
+  OPTIONAL { ?d csvw:dialect/csvw:headerRowCount ?headerRows }
+  OPTIONAL { ?d csvw:dialect/csvw:encoding ?encoding }
+  OPTIONAL { ?d csvw:tableSchema/csvw:column ?col . ?col csvw:name ?n }
+} GROUP BY ?d ?delimiter ?headerRows ?encoding

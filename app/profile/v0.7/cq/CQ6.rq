@@ -1,0 +1,16 @@
+# CQ: CQ6
+# FR: FR-6
+# Question: Which IFC state was linked?
+# Expected: IFC file, checksum, date and element fingerprint
+# Rows: links
+# Required: modelFile, modelSha256, date, fingerprint
+# Needs: ifc
+# Classes: Link, Building model, Building element, Producing activity
+# Shapes: Link, Target, State, Checksum, BuildingModel, BuildingElement
+SELECT ?l ?modelFile ?modelSha256 ?date ?fingerprint WHERE {
+  ?l a oa:Annotation ; oa:hasTarget ?t . ?t oa:hasSource ?e .
+  OPTIONAL { ?e dct:isPartOf ?model . ?model dcat:downloadURL ?modelFile }
+  OPTIONAL { ?t oa:hasState ?st . ?st spdx:checksum ?c . ?c spdx:checksumValue ?modelSha256 }
+  OPTIONAL { ?l prov:wasGeneratedBy ?act . ?act prov:endedAtTime ?date }
+  OPTIONAL { ?t oa:hasState ?st2 . ?st2 ex:elementFingerprint ?f . ?f spdx:checksumValue ?fingerprint }
+}

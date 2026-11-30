@@ -1,0 +1,2700 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "qk": "http://qudt.org/vocab/quantitykind/",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "m4i": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "oa": "http://www.w3.org/ns/oa#",
+    "schema": "https://schema.org/",
+    "bsdd": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/",
+    "ifc": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/",
+    "ex": "https://example.org/vibro/",
+    "mat": "http://bimerr.iot.linkeddata.es/def/material-properties#"
+  },
+  "@graph": [
+    {
+      "@id": "ex:campaign/EXAMPLE-WALL-01",
+      "@type": "dcat:DatasetSeries",
+      "dct:identifier": "EXAMPLE-WALL-01",
+      "dct:modified": {
+        "@value": "2026-11-25T02:10:53+00:00",
+        "@type": "xsd:dateTime"
+      },
+      "dct:creator": "Example Laboratory",
+      "dct:temporal": "2026",
+      "dct:spatial": "Example test facility",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:conformsTo": [
+        "DIN EN ISO 10140-1"
+      ],
+      "prov:wasGeneratedBy": {
+        "@id": "ex:activity/EXAMPLE-WALL-01"
+      },
+      "dcat:theme": [
+        {
+          "@id": "https://terminology.fraunhofer.de/voc/bau#B21270219680_4"
+        },
+        {
+          "@id": "https://terminology.fraunhofer.de/voc/bau#B12040937034_4"
+        },
+        {
+          "@id": "https://terminology.fraunhofer.de/voc/bau#B10002657397_4"
+        },
+        {
+          "@id": "https://terminology.fraunhofer.de/voc/bau#B21447151420_4"
+        }
+      ]
+    },
+    {
+      "@id": "ex:specimen/EXAMPLE-WALL-01",
+      "@type": "sosa:Sample",
+      "dct:title": "Example wall",
+      "bsdd:Length": {
+        "@type": "qudt:QuantityValue",
+        "qudt:value": 2.0,
+        "qudt:hasUnit": {
+          "@id": "unit:M"
+        },
+        "@id": "ex:specimen/EXAMPLE-WALL-01/width_m"
+      },
+      "bsdd:Height": {
+        "@type": "qudt:QuantityValue",
+        "qudt:value": 2.0,
+        "qudt:hasUnit": {
+          "@id": "unit:M"
+        },
+        "@id": "ex:specimen/EXAMPLE-WALL-01/height_m"
+      },
+      "bsdd:Width": {
+        "@type": "qudt:QuantityValue",
+        "qudt:value": 0.2,
+        "qudt:hasUnit": {
+          "@id": "unit:M"
+        },
+        "@id": "ex:specimen/EXAMPLE-WALL-01/thickness_m"
+      },
+      "mat:hasMaterialLayerSet": {
+        "@id": "ex:specimen/EXAMPLE-WALL-01/layers",
+        "@type": "mat:MaterialLayerSet",
+        "mat:hasMaterialLayer": [
+          {
+            "@id": "ex:specimen/EXAMPLE-WALL-01/layer/0",
+            "@type": "mat:MaterialLayer",
+            "mat:name": "Board",
+            "mat:position": 1,
+            "mat:thickness": 0.02
+          },
+          {
+            "@id": "ex:specimen/EXAMPLE-WALL-01/layer/1",
+            "@type": "mat:MaterialLayer",
+            "mat:name": "Core",
+            "mat:position": 2,
+            "mat:thickness": 0.16
+          },
+          {
+            "@id": "ex:specimen/EXAMPLE-WALL-01/layer/2",
+            "@type": "mat:MaterialLayer",
+            "mat:name": "Board",
+            "mat:position": 3,
+            "mat:thickness": 0.02
+          }
+        ]
+      }
+    },
+    {
+      "@id": "ex:room/EXAMPLE-WALL-01/0",
+      "@type": "sosa:FeatureOfInterest",
+      "dct:title": "Sender room",
+      "qudt:quantityValue": [
+        {
+          "@type": "qudt:QuantityValue",
+          "qudt:value": 50.0,
+          "qudt:hasUnit": {
+            "@id": "unit:M3"
+          },
+          "qudt:hasQuantityKind": {
+            "@id": "qk:Volume"
+          },
+          "@id": "ex:room/EXAMPLE-WALL-01/0/volume"
+        }
+      ]
+    },
+    {
+      "@id": "ex:room/EXAMPLE-WALL-01/1",
+      "@type": "sosa:FeatureOfInterest",
+      "dct:title": "Receiving room",
+      "qudt:quantityValue": [
+        {
+          "@type": "qudt:QuantityValue",
+          "qudt:value": 50.0,
+          "qudt:hasUnit": {
+            "@id": "unit:M3"
+          },
+          "qudt:hasQuantityKind": {
+            "@id": "qk:Volume"
+          },
+          "@id": "ex:room/EXAMPLE-WALL-01/1/volume"
+        }
+      ]
+    },
+    {
+      "@id": "ex:excitation/EXAMPLE-WALL-01",
+      "@type": "sosa:Actuation",
+      "dct:description": "Structure-borne excitation by shaker (fictional)"
+    },
+    {
+      "@id": "ex:condition/EXAMPLE-WALL-01/temperature_c",
+      "@type": "sosa:Observation",
+      "sosa:observedProperty": {
+        "@id": "qk:Temperature"
+      },
+      "sosa:hasSimpleResult": 20.0,
+      "qudt:hasUnit": {
+        "@id": "unit:DEG_C"
+      }
+    },
+    {
+      "@id": "ex:condition/EXAMPLE-WALL-01/humidity_pct",
+      "@type": "sosa:Observation",
+      "sosa:observedProperty": {
+        "@id": "qk:RelativeHumidity"
+      },
+      "sosa:hasSimpleResult": 40.0,
+      "qudt:hasUnit": {
+        "@id": "unit:PERCENT_RH"
+      }
+    },
+    {
+      "@id": "ex:condition/EXAMPLE-WALL-01/pressure_hpa",
+      "@type": "sosa:Observation",
+      "sosa:observedProperty": {
+        "@id": "qk:AtmosphericPressure"
+      },
+      "sosa:hasSimpleResult": 1000.0,
+      "qudt:hasUnit": {
+        "@id": "unit:HectoPA"
+      }
+    },
+    {
+      "@id": "ex:sensor/EXAMPLE-WALL-01/0",
+      "@type": [
+        "sosa:Sensor",
+        "m4i:Tool"
+      ],
+      "dct:title": "3D scanning laser Doppler vibrometer",
+      "dct:description": "Example instrument"
+    },
+    {
+      "@id": "ex:sensor/EXAMPLE-WALL-01/1",
+      "@type": [
+        "sosa:Sensor",
+        "m4i:Tool"
+      ],
+      "dct:title": "Force reference",
+      "dct:description": "Reference channel"
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/parameter/0",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Frequency start",
+      "m4i:hasNumericalValue": 20.0,
+      "m4i:hasUnit": {
+        "@id": "unit:HZ"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/parameter/1",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Frequency end",
+      "m4i:hasNumericalValue": 200.0,
+      "m4i:hasUnit": {
+        "@id": "unit:HZ"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/parameter/2",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Frequency step",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:HZ"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01",
+      "@type": "m4i:Method",
+      "dct:description": "FFT transfer function, velocity per force, H1 estimator (example)",
+      "m4i:hasParameter": [
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/parameter/0"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/parameter/1"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/parameter/2"
+        }
+      ]
+    },
+    {
+      "@id": "ex:activity/EXAMPLE-WALL-01",
+      "@type": [
+        "prov:Activity",
+        "m4i:ProcessingStep"
+      ],
+      "dct:description": "Fictional example; values are invented",
+      "prov:endedAtTime": {
+        "@value": "2026-01-15T12:00:00",
+        "@type": "xsd:dateTime"
+      },
+      "prov:wasAssociatedWith": [
+        {
+          "@id": "ex:person/Example_Laboratory",
+          "@type": "prov:Person",
+          "rdfs:label": "Example Laboratory"
+        }
+      ],
+      "prov:used": [
+        {
+          "@id": "ex:room/EXAMPLE-WALL-01/0"
+        },
+        {
+          "@id": "ex:room/EXAMPLE-WALL-01/1"
+        }
+      ],
+      "dct:hasPart": [
+        {
+          "@id": "ex:excitation/EXAMPLE-WALL-01"
+        },
+        {
+          "@id": "ex:condition/EXAMPLE-WALL-01/temperature_c"
+        },
+        {
+          "@id": "ex:condition/EXAMPLE-WALL-01/humidity_pct"
+        },
+        {
+          "@id": "ex:condition/EXAMPLE-WALL-01/pressure_hpa"
+        }
+      ],
+      "m4i:realizesMethod": {
+        "@id": "ex:procedure/EXAMPLE-WALL-01"
+      },
+      "m4i:investigates": {
+        "@id": "ex:specimen/EXAMPLE-WALL-01"
+      }
+    },
+    {
+      "@id": "ex:measurement/EXAMPLE-WALL-01_P001",
+      "@type": [
+        "sosa:Observation",
+        "dcat:Dataset"
+      ],
+      "dct:identifier": "EXAMPLE-WALL-01_P001",
+      "dcat:inSeries": {
+        "@id": "ex:campaign/EXAMPLE-WALL-01"
+      },
+      "geo:hasGeometry": {
+        "@id": "ex:measurement/EXAMPLE-WALL-01_P001/geometry",
+        "@type": "geo:Geometry",
+        "geo:asWKT": {
+          "@value": "<https://example.org/vibro/frame/laser> POINT Z (0.5 0.5 0.004)",
+          "@type": "geo:wktLiteral"
+        }
+      },
+      "sosa:hasResult": {
+        "@id": "ex:file/EXAMPLE-WALL-01____1.txt"
+      },
+      "sosa:observedProperty": [
+        {
+          "@id": "qk:MechanicalMobility"
+        }
+      ],
+      "sosa:madeBySensor": [
+        {
+          "@id": "ex:sensor/EXAMPLE-WALL-01/0"
+        },
+        {
+          "@id": "ex:sensor/EXAMPLE-WALL-01/1"
+        }
+      ],
+      "sosa:usedProcedure": {
+        "@id": "ex:procedure/EXAMPLE-WALL-01"
+      }
+    },
+    {
+      "@id": "ex:file/EXAMPLE-WALL-01____1.txt",
+      "@type": "dcat:Distribution",
+      "dcat:downloadURL": {
+        "@id": "file:EXAMPLE-WALL-01____1.txt"
+      },
+      "spdx:checksum": {
+        "@id": "ex:file/EXAMPLE-WALL-01____1.txt/checksum",
+        "@type": "spdx:Checksum",
+        "spdx:algorithm": {
+          "@id": "spdx:checksumAlgorithm_sha256"
+        },
+        "spdx:checksumValue": "63a9544080682806e95a5a5f3769ff8e538be5e3626f618d8459a00fbda4c45a"
+      },
+      "dcat:byteSize": 15679,
+      "csvw:dialect": {
+        "@id": "ex:file/EXAMPLE-WALL-01____1.txt/dialect",
+        "@type": "csvw:Dialect",
+        "csvw:delimiter": "\t",
+        "csvw:headerRowCount": 7,
+        "csvw:encoding": "ISO-8859-1"
+      },
+      "csvw:tableSchema": {
+        "@id": "ex:file/EXAMPLE-WALL-01____1.txt/schema",
+        "@type": "csvw:Schema",
+        "csvw:column": [
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____1.txt/column/0",
+            "@type": "csvw:Column",
+            "csvw:name": "Frequency",
+            "qudt:hasUnit": {
+              "@id": "unit:HZ"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____1.txt/column/1",
+            "@type": "csvw:Column",
+            "csvw:name": "Real X",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____1.txt/column/2",
+            "@type": "csvw:Column",
+            "csvw:name": "Real Y",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____1.txt/column/3",
+            "@type": "csvw:Column",
+            "csvw:name": "Real Z",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____1.txt/column/4",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary X",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____1.txt/column/5",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary Y",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____1.txt/column/6",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary Z",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@id": "ex:measurement/EXAMPLE-WALL-01_P002",
+      "@type": [
+        "sosa:Observation",
+        "dcat:Dataset"
+      ],
+      "dct:identifier": "EXAMPLE-WALL-01_P002",
+      "dcat:inSeries": {
+        "@id": "ex:campaign/EXAMPLE-WALL-01"
+      },
+      "geo:hasGeometry": {
+        "@id": "ex:measurement/EXAMPLE-WALL-01_P002/geometry",
+        "@type": "geo:Geometry",
+        "geo:asWKT": {
+          "@value": "<https://example.org/vibro/frame/laser> POINT Z (1.0 1.0 0.004)",
+          "@type": "geo:wktLiteral"
+        }
+      },
+      "sosa:hasResult": {
+        "@id": "ex:file/EXAMPLE-WALL-01____2.txt"
+      },
+      "sosa:observedProperty": [
+        {
+          "@id": "qk:MechanicalMobility"
+        }
+      ],
+      "sosa:madeBySensor": [
+        {
+          "@id": "ex:sensor/EXAMPLE-WALL-01/0"
+        },
+        {
+          "@id": "ex:sensor/EXAMPLE-WALL-01/1"
+        }
+      ],
+      "sosa:usedProcedure": {
+        "@id": "ex:procedure/EXAMPLE-WALL-01"
+      }
+    },
+    {
+      "@id": "ex:file/EXAMPLE-WALL-01____2.txt",
+      "@type": "dcat:Distribution",
+      "dcat:downloadURL": {
+        "@id": "file:EXAMPLE-WALL-01____2.txt"
+      },
+      "spdx:checksum": {
+        "@id": "ex:file/EXAMPLE-WALL-01____2.txt/checksum",
+        "@type": "spdx:Checksum",
+        "spdx:algorithm": {
+          "@id": "spdx:checksumAlgorithm_sha256"
+        },
+        "spdx:checksumValue": "efb1960ca1c5d2b7518b2e8ba5f68f2c8354a1325a584d5f27edb441a09e2b1a"
+      },
+      "dcat:byteSize": 15632,
+      "csvw:dialect": {
+        "@id": "ex:file/EXAMPLE-WALL-01____2.txt/dialect",
+        "@type": "csvw:Dialect",
+        "csvw:delimiter": "\t",
+        "csvw:headerRowCount": 7,
+        "csvw:encoding": "ISO-8859-1"
+      },
+      "csvw:tableSchema": {
+        "@id": "ex:file/EXAMPLE-WALL-01____2.txt/schema",
+        "@type": "csvw:Schema",
+        "csvw:column": [
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____2.txt/column/0",
+            "@type": "csvw:Column",
+            "csvw:name": "Frequency",
+            "qudt:hasUnit": {
+              "@id": "unit:HZ"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____2.txt/column/1",
+            "@type": "csvw:Column",
+            "csvw:name": "Real X",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____2.txt/column/2",
+            "@type": "csvw:Column",
+            "csvw:name": "Real Y",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____2.txt/column/3",
+            "@type": "csvw:Column",
+            "csvw:name": "Real Z",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____2.txt/column/4",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary X",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____2.txt/column/5",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary Y",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____2.txt/column/6",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary Z",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@id": "ex:measurement/EXAMPLE-WALL-01_P003",
+      "@type": [
+        "sosa:Observation",
+        "dcat:Dataset"
+      ],
+      "dct:identifier": "EXAMPLE-WALL-01_P003",
+      "dcat:inSeries": {
+        "@id": "ex:campaign/EXAMPLE-WALL-01"
+      },
+      "geo:hasGeometry": {
+        "@id": "ex:measurement/EXAMPLE-WALL-01_P003/geometry",
+        "@type": "geo:Geometry",
+        "geo:asWKT": {
+          "@value": "<https://example.org/vibro/frame/laser> POINT Z (1.5 1.5 0.004)",
+          "@type": "geo:wktLiteral"
+        }
+      },
+      "sosa:hasResult": {
+        "@id": "ex:file/EXAMPLE-WALL-01____3.txt"
+      },
+      "sosa:observedProperty": [
+        {
+          "@id": "qk:MechanicalMobility"
+        }
+      ],
+      "sosa:madeBySensor": [
+        {
+          "@id": "ex:sensor/EXAMPLE-WALL-01/0"
+        },
+        {
+          "@id": "ex:sensor/EXAMPLE-WALL-01/1"
+        }
+      ],
+      "sosa:usedProcedure": {
+        "@id": "ex:procedure/EXAMPLE-WALL-01"
+      }
+    },
+    {
+      "@id": "ex:file/EXAMPLE-WALL-01____3.txt",
+      "@type": "dcat:Distribution",
+      "dcat:downloadURL": {
+        "@id": "file:EXAMPLE-WALL-01____3.txt"
+      },
+      "spdx:checksum": {
+        "@id": "ex:file/EXAMPLE-WALL-01____3.txt/checksum",
+        "@type": "spdx:Checksum",
+        "spdx:algorithm": {
+          "@id": "spdx:checksumAlgorithm_sha256"
+        },
+        "spdx:checksumValue": "4d82ffb7738ec7bc0878b1a2e5d722ff6a05dd24f967df48c6f5bd4a040ce014"
+      },
+      "dcat:byteSize": 15613,
+      "csvw:dialect": {
+        "@id": "ex:file/EXAMPLE-WALL-01____3.txt/dialect",
+        "@type": "csvw:Dialect",
+        "csvw:delimiter": "\t",
+        "csvw:headerRowCount": 7,
+        "csvw:encoding": "ISO-8859-1"
+      },
+      "csvw:tableSchema": {
+        "@id": "ex:file/EXAMPLE-WALL-01____3.txt/schema",
+        "@type": "csvw:Schema",
+        "csvw:column": [
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____3.txt/column/0",
+            "@type": "csvw:Column",
+            "csvw:name": "Frequency",
+            "qudt:hasUnit": {
+              "@id": "unit:HZ"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____3.txt/column/1",
+            "@type": "csvw:Column",
+            "csvw:name": "Real X",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____3.txt/column/2",
+            "@type": "csvw:Column",
+            "csvw:name": "Real Y",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____3.txt/column/3",
+            "@type": "csvw:Column",
+            "csvw:name": "Real Z",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____3.txt/column/4",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary X",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____3.txt/column/5",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary Y",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____3.txt/column/6",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary Z",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@id": "ex:measurement/EXAMPLE-WALL-01_P004",
+      "@type": [
+        "sosa:Observation",
+        "dcat:Dataset"
+      ],
+      "dct:identifier": "EXAMPLE-WALL-01_P004",
+      "dcat:inSeries": {
+        "@id": "ex:campaign/EXAMPLE-WALL-01"
+      },
+      "geo:hasGeometry": {
+        "@id": "ex:measurement/EXAMPLE-WALL-01_P004/geometry",
+        "@type": "geo:Geometry",
+        "geo:asWKT": {
+          "@value": "<https://example.org/vibro/frame/laser> POINT Z (0.5 1.5 0.004)",
+          "@type": "geo:wktLiteral"
+        }
+      },
+      "sosa:hasResult": {
+        "@id": "ex:file/EXAMPLE-WALL-01____4.txt"
+      },
+      "sosa:observedProperty": [
+        {
+          "@id": "qk:MechanicalMobility"
+        }
+      ],
+      "sosa:madeBySensor": [
+        {
+          "@id": "ex:sensor/EXAMPLE-WALL-01/0"
+        },
+        {
+          "@id": "ex:sensor/EXAMPLE-WALL-01/1"
+        }
+      ],
+      "sosa:usedProcedure": {
+        "@id": "ex:procedure/EXAMPLE-WALL-01"
+      }
+    },
+    {
+      "@id": "ex:file/EXAMPLE-WALL-01____4.txt",
+      "@type": "dcat:Distribution",
+      "dcat:downloadURL": {
+        "@id": "file:EXAMPLE-WALL-01____4.txt"
+      },
+      "spdx:checksum": {
+        "@id": "ex:file/EXAMPLE-WALL-01____4.txt/checksum",
+        "@type": "spdx:Checksum",
+        "spdx:algorithm": {
+          "@id": "spdx:checksumAlgorithm_sha256"
+        },
+        "spdx:checksumValue": "6ec1005bd811ffa7ed71a539b48c0fa6c6d9344b72b66275c7e29f07315d1a5c"
+      },
+      "dcat:byteSize": 15620,
+      "csvw:dialect": {
+        "@id": "ex:file/EXAMPLE-WALL-01____4.txt/dialect",
+        "@type": "csvw:Dialect",
+        "csvw:delimiter": "\t",
+        "csvw:headerRowCount": 7,
+        "csvw:encoding": "ISO-8859-1"
+      },
+      "csvw:tableSchema": {
+        "@id": "ex:file/EXAMPLE-WALL-01____4.txt/schema",
+        "@type": "csvw:Schema",
+        "csvw:column": [
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____4.txt/column/0",
+            "@type": "csvw:Column",
+            "csvw:name": "Frequency",
+            "qudt:hasUnit": {
+              "@id": "unit:HZ"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____4.txt/column/1",
+            "@type": "csvw:Column",
+            "csvw:name": "Real X",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____4.txt/column/2",
+            "@type": "csvw:Column",
+            "csvw:name": "Real Y",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____4.txt/column/3",
+            "@type": "csvw:Column",
+            "csvw:name": "Real Z",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____4.txt/column/4",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary X",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____4.txt/column/5",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary Y",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____4.txt/column/6",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary Z",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@id": "ex:measurement/EXAMPLE-WALL-01_P005",
+      "@type": [
+        "sosa:Observation",
+        "dcat:Dataset"
+      ],
+      "dct:identifier": "EXAMPLE-WALL-01_P005",
+      "dcat:inSeries": {
+        "@id": "ex:campaign/EXAMPLE-WALL-01"
+      },
+      "geo:hasGeometry": {
+        "@id": "ex:measurement/EXAMPLE-WALL-01_P005/geometry",
+        "@type": "geo:Geometry",
+        "geo:asWKT": {
+          "@value": "<https://example.org/vibro/frame/laser> POINT Z (1.5 0.5 0.004)",
+          "@type": "geo:wktLiteral"
+        }
+      },
+      "sosa:hasResult": {
+        "@id": "ex:file/EXAMPLE-WALL-01____5.txt"
+      },
+      "sosa:observedProperty": [
+        {
+          "@id": "qk:MechanicalMobility"
+        }
+      ],
+      "sosa:madeBySensor": [
+        {
+          "@id": "ex:sensor/EXAMPLE-WALL-01/0"
+        },
+        {
+          "@id": "ex:sensor/EXAMPLE-WALL-01/1"
+        }
+      ],
+      "sosa:usedProcedure": {
+        "@id": "ex:procedure/EXAMPLE-WALL-01"
+      }
+    },
+    {
+      "@id": "ex:file/EXAMPLE-WALL-01____5.txt",
+      "@type": "dcat:Distribution",
+      "dcat:downloadURL": {
+        "@id": "file:EXAMPLE-WALL-01____5.txt"
+      },
+      "spdx:checksum": {
+        "@id": "ex:file/EXAMPLE-WALL-01____5.txt/checksum",
+        "@type": "spdx:Checksum",
+        "spdx:algorithm": {
+          "@id": "spdx:checksumAlgorithm_sha256"
+        },
+        "spdx:checksumValue": "850bd149db912bcc8c02c90951496ce09d19755e94df0f780ec1d2a5e03f2ae0"
+      },
+      "dcat:byteSize": 15624,
+      "csvw:dialect": {
+        "@id": "ex:file/EXAMPLE-WALL-01____5.txt/dialect",
+        "@type": "csvw:Dialect",
+        "csvw:delimiter": "\t",
+        "csvw:headerRowCount": 7,
+        "csvw:encoding": "ISO-8859-1"
+      },
+      "csvw:tableSchema": {
+        "@id": "ex:file/EXAMPLE-WALL-01____5.txt/schema",
+        "@type": "csvw:Schema",
+        "csvw:column": [
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____5.txt/column/0",
+            "@type": "csvw:Column",
+            "csvw:name": "Frequency",
+            "qudt:hasUnit": {
+              "@id": "unit:HZ"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____5.txt/column/1",
+            "@type": "csvw:Column",
+            "csvw:name": "Real X",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____5.txt/column/2",
+            "@type": "csvw:Column",
+            "csvw:name": "Real Y",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____5.txt/column/3",
+            "@type": "csvw:Column",
+            "csvw:name": "Real Z",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____5.txt/column/4",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary X",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____5.txt/column/5",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary Y",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          },
+          {
+            "@id": "ex:file/EXAMPLE-WALL-01____5.txt/column/6",
+            "@type": "csvw:Column",
+            "csvw:name": "Imaginary Z",
+            "qudt:hasUnit": {
+              "@id": "unit:SEC-PER-KiloGM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P001",
+      "@type": "oa:Annotation",
+      "oa:hasBody": {
+        "@id": "ex:measurement/EXAMPLE-WALL-01_P001"
+      },
+      "oa:hasTarget": {
+        "@id": "ex:link/EXAMPLE-WALL-01_P001/target",
+        "@type": "oa:SpecificResource",
+        "oa:hasSource": {
+          "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M"
+        },
+        "oa:hasState": {
+          "@id": "ex:link/EXAMPLE-WALL-01_P001/state",
+          "@type": "oa:State",
+          "spdx:checksum": {
+            "@id": "ex:link/EXAMPLE-WALL-01_P001/state/checksum",
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": {
+              "@id": "spdx:checksumAlgorithm_sha256"
+            },
+            "spdx:checksumValue": "3e5901320f98153eb857690f98ebe53f8e6c70016060220d74b5bdb67d55be79"
+          },
+          "ex:elementFingerprint": {
+            "@id": "ex:link/EXAMPLE-WALL-01_P001/state/fingerprint",
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": {
+              "@id": "spdx:checksumAlgorithm_sha256"
+            },
+            "spdx:checksumValue": "1088ae941c563bc78b53eec1e1477e61a9beb13f6438ca1442f2987cc72b859f"
+          }
+        }
+      },
+      "geo:hasGeometry": {
+        "@id": "ex:link/EXAMPLE-WALL-01_P001/geometry",
+        "@type": "geo:Geometry",
+        "geo:asWKT": {
+          "@value": "<https://example.org/vibro/frame/model/example> POINT Z (0.500000 0.004000 0.500000)",
+          "@type": "geo:wktLiteral"
+        }
+      },
+      "ex:checkResult": [
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P001/check/0"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P001/check/1"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P001/check/2"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P001/check/3"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P001/check/4"
+        }
+      ],
+      "dct:description": "the only candidate that passed; context match: 5 matched (element class, breadth (thickness), length (width), height, points on the face); 2 not available (layers, area mass)",
+      "prov:wasGeneratedBy": {
+        "@id": "ex:activity/EXAMPLE-WALL-01/registration"
+      }
+    },
+    {
+      "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M",
+      "@type": "ifc:IfcWall",
+      "dct:identifier": "0aUC55zS5BehQJyg$gTt1M",
+      "dct:isPartOf": {
+        "@id": "ex:model/example"
+      }
+    },
+    {
+      "@id": "ex:model/example",
+      "@type": "prov:Entity",
+      "dcat:downloadURL": {
+        "@id": "file:example.ifc"
+      }
+    },
+    {
+      "@id": "ex:activity/EXAMPLE-WALL-01/registration",
+      "@type": [
+        "prov:Activity",
+        "m4i:ProcessingStep"
+      ],
+      "prov:endedAtTime": {
+        "@value": "2026-11-25T02:10:53+00:00",
+        "@type": "xsd:dateTime"
+      },
+      "m4i:realizesMethod": {
+        "@id": "ex:procedure/EXAMPLE-WALL-01/registration"
+      },
+      "prov:wasAssociatedWith": [
+        {
+          "@id": "ex:agent/vibro_ifc_matcher",
+          "@type": [
+            "prov:SoftwareAgent",
+            "schema:SoftwareApplication"
+          ],
+          "rdfs:label": "vibro_ifc matcher",
+          "schema:softwareVersion": "0.7",
+          "schema:url": {
+            "@id": "https://github.com/ealins/ifc-acoustic-lifecycle-assesment"
+          },
+          "dct:creator": {
+            "@id": "https://orcid.org/0009-0004-5372-5504"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration",
+      "@type": "m4i:Method",
+      "m4i:hasParameter": [
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/0"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/1"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/2"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/3"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/4"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/5"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/6"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/7"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/8"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/9"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/10"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/11"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/12"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/13"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/14"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/15"
+        }
+      ],
+      "dct:description": "Registration of the laser frame to the IFC frame (IFC = R laser + t) and check of the points against one face of the element; the numbers are the parameters of this method. The registration is a hypothesis of the tool, not a surveyed registration."
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/0",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r11",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/1",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r12",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/2",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r13",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/3",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r21",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/4",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r22",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/5",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r23",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/6",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r31",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/7",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r32",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/8",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r33",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/9",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation x",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/10",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation y",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/11",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation z",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/12",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Face checked (1 front, minimum y; 2 back, maximum y)",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/13",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Tolerance of the position check",
+      "m4i:hasNumericalValue": 0.05,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/14",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Relative tolerance of the dimension check",
+      "m4i:hasNumericalValue": 0.1,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/15",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Minimum share of points on the face",
+      "m4i:hasNumericalValue": 0.9,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P001/check/0",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Distance from the face plane",
+      "m4i:hasNumericalValue": 0.004,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P001/check/1",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Distance beyond the element outline",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P001/check/2",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Points of the record on the face",
+      "m4i:hasNumericalValue": 5.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P001/check/3",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Points of the record checked",
+      "m4i:hasNumericalValue": 5.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P001/check/4",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Candidate elements passing",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P002",
+      "@type": "oa:Annotation",
+      "oa:hasBody": {
+        "@id": "ex:measurement/EXAMPLE-WALL-01_P002"
+      },
+      "oa:hasTarget": {
+        "@id": "ex:link/EXAMPLE-WALL-01_P002/target",
+        "@type": "oa:SpecificResource",
+        "oa:hasSource": {
+          "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M"
+        },
+        "oa:hasState": {
+          "@id": "ex:link/EXAMPLE-WALL-01_P002/state",
+          "@type": "oa:State",
+          "spdx:checksum": {
+            "@id": "ex:link/EXAMPLE-WALL-01_P002/state/checksum",
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": {
+              "@id": "spdx:checksumAlgorithm_sha256"
+            },
+            "spdx:checksumValue": "3e5901320f98153eb857690f98ebe53f8e6c70016060220d74b5bdb67d55be79"
+          },
+          "ex:elementFingerprint": {
+            "@id": "ex:link/EXAMPLE-WALL-01_P002/state/fingerprint",
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": {
+              "@id": "spdx:checksumAlgorithm_sha256"
+            },
+            "spdx:checksumValue": "1088ae941c563bc78b53eec1e1477e61a9beb13f6438ca1442f2987cc72b859f"
+          }
+        }
+      },
+      "geo:hasGeometry": {
+        "@id": "ex:link/EXAMPLE-WALL-01_P002/geometry",
+        "@type": "geo:Geometry",
+        "geo:asWKT": {
+          "@value": "<https://example.org/vibro/frame/model/example> POINT Z (1.000000 0.004000 1.000000)",
+          "@type": "geo:wktLiteral"
+        }
+      },
+      "ex:checkResult": [
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P002/check/0"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P002/check/1"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P002/check/2"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P002/check/3"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P002/check/4"
+        }
+      ],
+      "dct:description": "the only candidate that passed; context match: 5 matched (element class, breadth (thickness), length (width), height, points on the face); 2 not available (layers, area mass)",
+      "prov:wasGeneratedBy": {
+        "@id": "ex:activity/EXAMPLE-WALL-01/registration"
+      }
+    },
+    {
+      "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M",
+      "@type": "ifc:IfcWall",
+      "dct:identifier": "0aUC55zS5BehQJyg$gTt1M",
+      "dct:isPartOf": {
+        "@id": "ex:model/example"
+      }
+    },
+    {
+      "@id": "ex:model/example",
+      "@type": "prov:Entity",
+      "dcat:downloadURL": {
+        "@id": "file:example.ifc"
+      }
+    },
+    {
+      "@id": "ex:activity/EXAMPLE-WALL-01/registration",
+      "@type": [
+        "prov:Activity",
+        "m4i:ProcessingStep"
+      ],
+      "prov:endedAtTime": {
+        "@value": "2026-11-25T02:10:53+00:00",
+        "@type": "xsd:dateTime"
+      },
+      "m4i:realizesMethod": {
+        "@id": "ex:procedure/EXAMPLE-WALL-01/registration"
+      },
+      "prov:wasAssociatedWith": [
+        {
+          "@id": "ex:agent/vibro_ifc_matcher",
+          "@type": [
+            "prov:SoftwareAgent",
+            "schema:SoftwareApplication"
+          ],
+          "rdfs:label": "vibro_ifc matcher",
+          "schema:softwareVersion": "0.7",
+          "schema:url": {
+            "@id": "https://github.com/ealins/ifc-acoustic-lifecycle-assesment"
+          },
+          "dct:creator": {
+            "@id": "https://orcid.org/0009-0004-5372-5504"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration",
+      "@type": "m4i:Method",
+      "m4i:hasParameter": [
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/0"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/1"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/2"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/3"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/4"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/5"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/6"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/7"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/8"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/9"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/10"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/11"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/12"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/13"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/14"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/15"
+        }
+      ],
+      "dct:description": "Registration of the laser frame to the IFC frame (IFC = R laser + t) and check of the points against one face of the element; the numbers are the parameters of this method. The registration is a hypothesis of the tool, not a surveyed registration."
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/0",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r11",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/1",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r12",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/2",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r13",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/3",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r21",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/4",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r22",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/5",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r23",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/6",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r31",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/7",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r32",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/8",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r33",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/9",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation x",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/10",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation y",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/11",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation z",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/12",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Face checked (1 front, minimum y; 2 back, maximum y)",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/13",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Tolerance of the position check",
+      "m4i:hasNumericalValue": 0.05,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/14",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Relative tolerance of the dimension check",
+      "m4i:hasNumericalValue": 0.1,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/15",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Minimum share of points on the face",
+      "m4i:hasNumericalValue": 0.9,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P002/check/0",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Distance from the face plane",
+      "m4i:hasNumericalValue": 0.004,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P002/check/1",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Distance beyond the element outline",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P002/check/2",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Points of the record on the face",
+      "m4i:hasNumericalValue": 5.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P002/check/3",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Points of the record checked",
+      "m4i:hasNumericalValue": 5.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P002/check/4",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Candidate elements passing",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P003",
+      "@type": "oa:Annotation",
+      "oa:hasBody": {
+        "@id": "ex:measurement/EXAMPLE-WALL-01_P003"
+      },
+      "oa:hasTarget": {
+        "@id": "ex:link/EXAMPLE-WALL-01_P003/target",
+        "@type": "oa:SpecificResource",
+        "oa:hasSource": {
+          "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M"
+        },
+        "oa:hasState": {
+          "@id": "ex:link/EXAMPLE-WALL-01_P003/state",
+          "@type": "oa:State",
+          "spdx:checksum": {
+            "@id": "ex:link/EXAMPLE-WALL-01_P003/state/checksum",
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": {
+              "@id": "spdx:checksumAlgorithm_sha256"
+            },
+            "spdx:checksumValue": "3e5901320f98153eb857690f98ebe53f8e6c70016060220d74b5bdb67d55be79"
+          },
+          "ex:elementFingerprint": {
+            "@id": "ex:link/EXAMPLE-WALL-01_P003/state/fingerprint",
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": {
+              "@id": "spdx:checksumAlgorithm_sha256"
+            },
+            "spdx:checksumValue": "1088ae941c563bc78b53eec1e1477e61a9beb13f6438ca1442f2987cc72b859f"
+          }
+        }
+      },
+      "geo:hasGeometry": {
+        "@id": "ex:link/EXAMPLE-WALL-01_P003/geometry",
+        "@type": "geo:Geometry",
+        "geo:asWKT": {
+          "@value": "<https://example.org/vibro/frame/model/example> POINT Z (1.500000 0.004000 1.500000)",
+          "@type": "geo:wktLiteral"
+        }
+      },
+      "ex:checkResult": [
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P003/check/0"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P003/check/1"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P003/check/2"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P003/check/3"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P003/check/4"
+        }
+      ],
+      "dct:description": "the only candidate that passed; context match: 5 matched (element class, breadth (thickness), length (width), height, points on the face); 2 not available (layers, area mass)",
+      "prov:wasGeneratedBy": {
+        "@id": "ex:activity/EXAMPLE-WALL-01/registration"
+      }
+    },
+    {
+      "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M",
+      "@type": "ifc:IfcWall",
+      "dct:identifier": "0aUC55zS5BehQJyg$gTt1M",
+      "dct:isPartOf": {
+        "@id": "ex:model/example"
+      }
+    },
+    {
+      "@id": "ex:model/example",
+      "@type": "prov:Entity",
+      "dcat:downloadURL": {
+        "@id": "file:example.ifc"
+      }
+    },
+    {
+      "@id": "ex:activity/EXAMPLE-WALL-01/registration",
+      "@type": [
+        "prov:Activity",
+        "m4i:ProcessingStep"
+      ],
+      "prov:endedAtTime": {
+        "@value": "2026-11-25T02:10:53+00:00",
+        "@type": "xsd:dateTime"
+      },
+      "m4i:realizesMethod": {
+        "@id": "ex:procedure/EXAMPLE-WALL-01/registration"
+      },
+      "prov:wasAssociatedWith": [
+        {
+          "@id": "ex:agent/vibro_ifc_matcher",
+          "@type": [
+            "prov:SoftwareAgent",
+            "schema:SoftwareApplication"
+          ],
+          "rdfs:label": "vibro_ifc matcher",
+          "schema:softwareVersion": "0.7",
+          "schema:url": {
+            "@id": "https://github.com/ealins/ifc-acoustic-lifecycle-assesment"
+          },
+          "dct:creator": {
+            "@id": "https://orcid.org/0009-0004-5372-5504"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration",
+      "@type": "m4i:Method",
+      "m4i:hasParameter": [
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/0"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/1"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/2"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/3"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/4"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/5"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/6"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/7"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/8"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/9"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/10"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/11"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/12"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/13"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/14"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/15"
+        }
+      ],
+      "dct:description": "Registration of the laser frame to the IFC frame (IFC = R laser + t) and check of the points against one face of the element; the numbers are the parameters of this method. The registration is a hypothesis of the tool, not a surveyed registration."
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/0",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r11",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/1",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r12",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/2",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r13",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/3",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r21",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/4",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r22",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/5",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r23",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/6",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r31",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/7",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r32",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/8",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r33",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/9",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation x",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/10",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation y",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/11",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation z",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/12",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Face checked (1 front, minimum y; 2 back, maximum y)",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/13",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Tolerance of the position check",
+      "m4i:hasNumericalValue": 0.05,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/14",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Relative tolerance of the dimension check",
+      "m4i:hasNumericalValue": 0.1,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/15",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Minimum share of points on the face",
+      "m4i:hasNumericalValue": 0.9,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P003/check/0",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Distance from the face plane",
+      "m4i:hasNumericalValue": 0.004,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P003/check/1",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Distance beyond the element outline",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P003/check/2",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Points of the record on the face",
+      "m4i:hasNumericalValue": 5.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P003/check/3",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Points of the record checked",
+      "m4i:hasNumericalValue": 5.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P003/check/4",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Candidate elements passing",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P004",
+      "@type": "oa:Annotation",
+      "oa:hasBody": {
+        "@id": "ex:measurement/EXAMPLE-WALL-01_P004"
+      },
+      "oa:hasTarget": {
+        "@id": "ex:link/EXAMPLE-WALL-01_P004/target",
+        "@type": "oa:SpecificResource",
+        "oa:hasSource": {
+          "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M"
+        },
+        "oa:hasState": {
+          "@id": "ex:link/EXAMPLE-WALL-01_P004/state",
+          "@type": "oa:State",
+          "spdx:checksum": {
+            "@id": "ex:link/EXAMPLE-WALL-01_P004/state/checksum",
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": {
+              "@id": "spdx:checksumAlgorithm_sha256"
+            },
+            "spdx:checksumValue": "3e5901320f98153eb857690f98ebe53f8e6c70016060220d74b5bdb67d55be79"
+          },
+          "ex:elementFingerprint": {
+            "@id": "ex:link/EXAMPLE-WALL-01_P004/state/fingerprint",
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": {
+              "@id": "spdx:checksumAlgorithm_sha256"
+            },
+            "spdx:checksumValue": "1088ae941c563bc78b53eec1e1477e61a9beb13f6438ca1442f2987cc72b859f"
+          }
+        }
+      },
+      "geo:hasGeometry": {
+        "@id": "ex:link/EXAMPLE-WALL-01_P004/geometry",
+        "@type": "geo:Geometry",
+        "geo:asWKT": {
+          "@value": "<https://example.org/vibro/frame/model/example> POINT Z (0.500000 0.004000 1.500000)",
+          "@type": "geo:wktLiteral"
+        }
+      },
+      "ex:checkResult": [
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P004/check/0"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P004/check/1"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P004/check/2"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P004/check/3"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P004/check/4"
+        }
+      ],
+      "dct:description": "the only candidate that passed; context match: 5 matched (element class, breadth (thickness), length (width), height, points on the face); 2 not available (layers, area mass)",
+      "prov:wasGeneratedBy": {
+        "@id": "ex:activity/EXAMPLE-WALL-01/registration"
+      }
+    },
+    {
+      "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M",
+      "@type": "ifc:IfcWall",
+      "dct:identifier": "0aUC55zS5BehQJyg$gTt1M",
+      "dct:isPartOf": {
+        "@id": "ex:model/example"
+      }
+    },
+    {
+      "@id": "ex:model/example",
+      "@type": "prov:Entity",
+      "dcat:downloadURL": {
+        "@id": "file:example.ifc"
+      }
+    },
+    {
+      "@id": "ex:activity/EXAMPLE-WALL-01/registration",
+      "@type": [
+        "prov:Activity",
+        "m4i:ProcessingStep"
+      ],
+      "prov:endedAtTime": {
+        "@value": "2026-11-25T02:10:53+00:00",
+        "@type": "xsd:dateTime"
+      },
+      "m4i:realizesMethod": {
+        "@id": "ex:procedure/EXAMPLE-WALL-01/registration"
+      },
+      "prov:wasAssociatedWith": [
+        {
+          "@id": "ex:agent/vibro_ifc_matcher",
+          "@type": [
+            "prov:SoftwareAgent",
+            "schema:SoftwareApplication"
+          ],
+          "rdfs:label": "vibro_ifc matcher",
+          "schema:softwareVersion": "0.7",
+          "schema:url": {
+            "@id": "https://github.com/ealins/ifc-acoustic-lifecycle-assesment"
+          },
+          "dct:creator": {
+            "@id": "https://orcid.org/0009-0004-5372-5504"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration",
+      "@type": "m4i:Method",
+      "m4i:hasParameter": [
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/0"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/1"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/2"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/3"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/4"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/5"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/6"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/7"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/8"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/9"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/10"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/11"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/12"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/13"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/14"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/15"
+        }
+      ],
+      "dct:description": "Registration of the laser frame to the IFC frame (IFC = R laser + t) and check of the points against one face of the element; the numbers are the parameters of this method. The registration is a hypothesis of the tool, not a surveyed registration."
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/0",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r11",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/1",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r12",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/2",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r13",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/3",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r21",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/4",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r22",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/5",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r23",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/6",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r31",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/7",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r32",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/8",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r33",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/9",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation x",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/10",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation y",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/11",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation z",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/12",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Face checked (1 front, minimum y; 2 back, maximum y)",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/13",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Tolerance of the position check",
+      "m4i:hasNumericalValue": 0.05,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/14",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Relative tolerance of the dimension check",
+      "m4i:hasNumericalValue": 0.1,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/15",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Minimum share of points on the face",
+      "m4i:hasNumericalValue": 0.9,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P004/check/0",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Distance from the face plane",
+      "m4i:hasNumericalValue": 0.004,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P004/check/1",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Distance beyond the element outline",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P004/check/2",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Points of the record on the face",
+      "m4i:hasNumericalValue": 5.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P004/check/3",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Points of the record checked",
+      "m4i:hasNumericalValue": 5.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P004/check/4",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Candidate elements passing",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P005",
+      "@type": "oa:Annotation",
+      "oa:hasBody": {
+        "@id": "ex:measurement/EXAMPLE-WALL-01_P005"
+      },
+      "oa:hasTarget": {
+        "@id": "ex:link/EXAMPLE-WALL-01_P005/target",
+        "@type": "oa:SpecificResource",
+        "oa:hasSource": {
+          "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M"
+        },
+        "oa:hasState": {
+          "@id": "ex:link/EXAMPLE-WALL-01_P005/state",
+          "@type": "oa:State",
+          "spdx:checksum": {
+            "@id": "ex:link/EXAMPLE-WALL-01_P005/state/checksum",
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": {
+              "@id": "spdx:checksumAlgorithm_sha256"
+            },
+            "spdx:checksumValue": "3e5901320f98153eb857690f98ebe53f8e6c70016060220d74b5bdb67d55be79"
+          },
+          "ex:elementFingerprint": {
+            "@id": "ex:link/EXAMPLE-WALL-01_P005/state/fingerprint",
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": {
+              "@id": "spdx:checksumAlgorithm_sha256"
+            },
+            "spdx:checksumValue": "1088ae941c563bc78b53eec1e1477e61a9beb13f6438ca1442f2987cc72b859f"
+          }
+        }
+      },
+      "geo:hasGeometry": {
+        "@id": "ex:link/EXAMPLE-WALL-01_P005/geometry",
+        "@type": "geo:Geometry",
+        "geo:asWKT": {
+          "@value": "<https://example.org/vibro/frame/model/example> POINT Z (1.500000 0.004000 0.500000)",
+          "@type": "geo:wktLiteral"
+        }
+      },
+      "ex:checkResult": [
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P005/check/0"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P005/check/1"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P005/check/2"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P005/check/3"
+        },
+        {
+          "@id": "ex:link/EXAMPLE-WALL-01_P005/check/4"
+        }
+      ],
+      "dct:description": "the only candidate that passed; context match: 5 matched (element class, breadth (thickness), length (width), height, points on the face); 2 not available (layers, area mass)",
+      "prov:wasGeneratedBy": {
+        "@id": "ex:activity/EXAMPLE-WALL-01/registration"
+      }
+    },
+    {
+      "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M",
+      "@type": "ifc:IfcWall",
+      "dct:identifier": "0aUC55zS5BehQJyg$gTt1M",
+      "dct:isPartOf": {
+        "@id": "ex:model/example"
+      }
+    },
+    {
+      "@id": "ex:model/example",
+      "@type": "prov:Entity",
+      "dcat:downloadURL": {
+        "@id": "file:example.ifc"
+      }
+    },
+    {
+      "@id": "ex:activity/EXAMPLE-WALL-01/registration",
+      "@type": [
+        "prov:Activity",
+        "m4i:ProcessingStep"
+      ],
+      "prov:endedAtTime": {
+        "@value": "2026-11-25T02:10:53+00:00",
+        "@type": "xsd:dateTime"
+      },
+      "m4i:realizesMethod": {
+        "@id": "ex:procedure/EXAMPLE-WALL-01/registration"
+      },
+      "prov:wasAssociatedWith": [
+        {
+          "@id": "ex:agent/vibro_ifc_matcher",
+          "@type": [
+            "prov:SoftwareAgent",
+            "schema:SoftwareApplication"
+          ],
+          "rdfs:label": "vibro_ifc matcher",
+          "schema:softwareVersion": "0.7",
+          "schema:url": {
+            "@id": "https://github.com/ealins/ifc-acoustic-lifecycle-assesment"
+          },
+          "dct:creator": {
+            "@id": "https://orcid.org/0009-0004-5372-5504"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration",
+      "@type": "m4i:Method",
+      "m4i:hasParameter": [
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/0"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/1"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/2"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/3"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/4"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/5"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/6"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/7"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/8"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/9"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/10"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/11"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/12"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/13"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/14"
+        },
+        {
+          "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/15"
+        }
+      ],
+      "dct:description": "Registration of the laser frame to the IFC frame (IFC = R laser + t) and check of the points against one face of the element; the numbers are the parameters of this method. The registration is a hypothesis of the tool, not a surveyed registration."
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/0",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r11",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/1",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r12",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/2",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r13",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/3",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r21",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/4",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r22",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/5",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r23",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/6",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r31",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/7",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r32",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/8",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Rotation r33",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/9",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation x",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/10",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation y",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/11",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Translation z",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/12",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Face checked (1 front, minimum y; 2 back, maximum y)",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/13",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Tolerance of the position check",
+      "m4i:hasNumericalValue": 0.05,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/14",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Relative tolerance of the dimension check",
+      "m4i:hasNumericalValue": 0.1,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:procedure/EXAMPLE-WALL-01/registration/parameter/15",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Minimum share of points on the face",
+      "m4i:hasNumericalValue": 0.9,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P005/check/0",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Distance from the face plane",
+      "m4i:hasNumericalValue": 0.004,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P005/check/1",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Distance beyond the element outline",
+      "m4i:hasNumericalValue": 0.0,
+      "m4i:hasUnit": {
+        "@id": "unit:M"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P005/check/2",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Points of the record on the face",
+      "m4i:hasNumericalValue": 5.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P005/check/3",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Points of the record checked",
+      "m4i:hasNumericalValue": 5.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:link/EXAMPLE-WALL-01_P005/check/4",
+      "@type": "m4i:NumericalVariable",
+      "dct:title": "Candidate elements passing",
+      "m4i:hasNumericalValue": 1.0,
+      "m4i:hasUnit": {
+        "@id": "unit:UNITLESS"
+      }
+    },
+    {
+      "@id": "ex:specimen/EXAMPLE-WALL-01",
+      "sosa:isSampleOf": {
+        "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M"
+      }
+    },
+    {
+      "@id": "ex:ifc/0aUC55zS5BehQJyg$gTt1M",
+      "@type": "ifc:IfcWall",
+      "dct:identifier": "0aUC55zS5BehQJyg$gTt1M",
+      "dct:isPartOf": {
+        "@id": "ex:model/example"
+      }
+    },
+    {
+      "@id": "ex:model/example",
+      "@type": "prov:Entity",
+      "dcat:downloadURL": {
+        "@id": "file:example.ifc"
+      }
+    }
+  ]
+}

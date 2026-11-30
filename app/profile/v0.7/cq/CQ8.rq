@@ -1,0 +1,18 @@
+# CQ: CQ8
+# FR: FR-10
+# Question: Who or what made each link, when, and was the element accepted by the tool or chosen by a person?
+# Expected: Per link the time, the tool that made it with its version, address and author, and how the element was accepted
+# Rows: links
+# Required: time, toolName, toolVersion, toolUrl, toolAuthor, accepted
+# Needs: ifc
+# Classes: Link, Producing activity, Software agent
+# Shapes: Link, RegistrationActivity
+# Revised 28 Nov 2026: registration values, tolerances and check values are kept in the output of the matching tool (FR-10 reduced)
+SELECT ?l ?time ?toolName ?toolVersion ?toolUrl ?toolAuthor ?accepted WHERE {
+  ?l a oa:Annotation .
+  OPTIONAL { ?l dct:description ?accepted }
+  OPTIONAL { ?l prov:wasGeneratedBy ?act . OPTIONAL { ?act prov:endedAtTime ?time }
+             OPTIONAL { ?act prov:wasAssociatedWith ?tool . ?tool a prov:SoftwareAgent .
+               OPTIONAL { ?tool rdfs:label ?toolName } OPTIONAL { ?tool schema:softwareVersion ?toolVersion }
+               OPTIONAL { ?tool schema:url ?toolUrl } OPTIONAL { ?tool dct:creator ?toolAuthor } } }
+}

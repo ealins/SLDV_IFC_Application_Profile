@@ -1,0 +1,13 @@
+# CQ: CQ1
+# FR: FR-1
+# Question: Which file and checksum belong to each measurement?
+# Expected: One file and one SHA-256 per measurement
+# Rows: measurements
+# Required: file, sha256
+# Classes: Measurement, Data file, Checksum
+# Shapes: SLDVMeasurement, VibrationMeasurement, DataFile, Checksum
+SELECT ?m ?file ?sha256 WHERE {
+  ?m a sosa:Observation, dcat:Dataset ; sosa:hasResult ?d .
+  OPTIONAL { ?d dcat:downloadURL ?file }
+  OPTIONAL { ?d spdx:checksum ?c . ?c spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue ?sha256 }
+}

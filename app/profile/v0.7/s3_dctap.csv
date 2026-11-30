@@ -1,0 +1,83 @@
+shapeID,propertyID,mandatory,repeatable,valueNodeType,valueDataType,valueShape,valueConstraint,valueConstraintType,note,level,group
+Campaign,dct:identifier,TRUE,FALSE,Literal,xsd:string,,,,local identifier: the test name; the global identifier is the IRI of the record; FR-1; FAIR F1,M,core
+Campaign,dct:license,FALSE,FALSE,IRI,,,,,IRI of the licence or declared absent; FR-7; FAIR R1.1,R,core
+Campaign,dcat:theme,FALSE,TRUE,IRI,,,,,"subject concepts, preferably FINDEX Bau; FAIR F2",O,core
+Campaign,dct:modified,FALSE,FALSE,Literal,xsd:dateTime,,,,time of the last change of the campaign record; FR-4,R,core
+Campaign,dct:creator,FALSE,TRUE,,,,,,FR-4,R,core
+Campaign,dct:spatial,FALSE,FALSE,,,,,,FR-9,R,core
+Campaign,prov:wasGeneratedBy,FALSE,FALSE,,,Activity,,,laboratory context; FR-4,R,lab
+Campaign,ex:fieldState,FALSE,TRUE,Literal,xsd:string,,,,"field and state, only for a recommended field that is declared absent or unresolved; FR-7",O,core
+VibrationMeasurement,dct:identifier,TRUE,FALSE,Literal,xsd:string,,^.+_P[0-9]{3}(_R[0-9]{2})?$,pattern,campaign name + _P + three-digit point index (+ _R + two-digit run); FR-1,M,core
+VibrationMeasurement,dcat:inSeries,TRUE,FALSE,IRI,,,,,the campaign record; FR-1,M,core
+VibrationMeasurement,geo:hasGeometry,FALSE,FALSE,,,Geometry,,,"point in the laser frame; FR-5, FR-10",R,core
+VibrationMeasurement,sosa:hasResult,TRUE,FALSE,,,DataFile,,,FR-1,M,core
+VibrationMeasurement,sosa:observedProperty,TRUE,TRUE,IRI,,,quantitykind:MechanicalMobility quantitykind:MechanicalImpedance quantitykind:Displacement quantitykind:Velocity quantitykind:LinearVelocity quantitykind:Acceleration quantitykind:LinearAcceleration quantitykind:Force,picklist,quantity kind of the values; FR-3,M,core
+VibrationMeasurement,sosa:madeBySensor,FALSE,TRUE,,,Sensor,,,FR-9,R,lab
+VibrationMeasurement,sosa:usedProcedure,FALSE,TRUE,,,Procedure,,,acquisition and processing; FR-9,R,lab
+SLDVMeasurement,sosa:observedProperty,TRUE,FALSE,,,,quantitykind:MechanicalMobility,IRI,child of VibrationMeasurement: mechanical mobility (velocity per force); FR-3,M,core
+SLDVMeasurement,geo:hasGeometry,TRUE,FALSE,,,Geometry,,,"child of VibrationMeasurement: the scan point, narrowed from R; FR-5, FR-9",M,core
+Geometry,geo:asWKT,TRUE,FALSE,Literal,geo:wktLiteral,,,,point with the IRI of its frame; FR-5; FR-9; FR-10,M,core
+DataFile,dcat:downloadURL,TRUE,FALSE,IRI,,,,,FR-1,M,core
+DataFile,spdx:checksum,TRUE,FALSE,,,Checksum,,,FR-1,M,core
+DataFile,dcat:byteSize,TRUE,FALSE,Literal,xsd:integer,,,,FR-1,M,core
+DataFile,csvw:dialect,TRUE,FALSE,,,Dialect,,,how to parse the file; FR-2,M,core
+DataFile,csvw:tableSchema,TRUE,FALSE,,,Schema,,,the columns of the file; FR-2; FR-3,M,core
+Dialect,csvw:delimiter,TRUE,FALSE,Literal,xsd:string,,,,FR-2,M,core
+Dialect,csvw:headerRowCount,TRUE,FALSE,Literal,xsd:integer,,,,FR-2,M,core
+Dialect,csvw:encoding,FALSE,FALSE,Literal,xsd:string,,,,FR-2,R,core
+Schema,csvw:column,TRUE,TRUE,,,Column,,,FR-2,M,core
+Checksum,spdx:algorithm,TRUE,FALSE,IRI,,,,,FR-1; FR-6,M,core
+Checksum,spdx:checksumValue,TRUE,FALSE,Literal,xsd:string,,,,FR-1; FR-6,M,core
+Column,csvw:name,TRUE,FALSE,Literal,xsd:string,,,,FR-2,M,core
+Column,qudt:hasUnit,FALSE,FALSE,IRI,,,,,unit of the column; a unit given only as text is declared unresolved; FR-3,R,core
+Activity,prov:endedAtTime,FALSE,FALSE,Literal,xsd:dateTime,,,,time of the test; FR-4,R,lab
+Activity,prov:wasAssociatedWith,FALSE,TRUE,,,,,,person responsible; FR-4,R,lab
+Activity,prov:used,FALSE,TRUE,,,Room,,,laboratory rooms used by the test; FR-9,R,lab
+Activity,m4i:investigates,FALSE,FALSE,,,Specimen,,,the specimen the test is about (Metadata4Ing); FR-9,R,lab
+Activity,dct:hasPart,FALSE,TRUE,,,,,,excitation or condition; FR-9,R,lab
+Specimen,sosa:isSampleOf,FALSE,FALSE,IRI,,,,,"added only when a link to a building element is made; FR-5, FR-9",R,association
+Specimen,bsdd:Length,FALSE,FALSE,,,Quantity,,,FR-9,R,lab
+Specimen,bsdd:Height,FALSE,FALSE,,,Quantity,,,FR-9,R,lab
+Specimen,bsdd:Width,FALSE,FALSE,,,Quantity,,,thickness; FR-9,R,lab
+Specimen,mat:hasMaterialLayerSet,FALSE,FALSE,,,MaterialLayerSet,,,layer build-up as tested (lab form); FR-9,R,lab
+MaterialLayerSet,mat:hasMaterialLayer,TRUE,TRUE,,,MaterialLayer,,,FR-9,M,lab
+MaterialLayer,mat:name,TRUE,FALSE,Literal,xsd:string,,,,FR-9,M,lab
+MaterialLayer,mat:position,TRUE,FALSE,Literal,xsd:integer,,,,"order from 1, front to back; FR-9",M,lab
+MaterialLayer,mat:thickness,TRUE,FALSE,Literal,xsd:decimal,,,,number in metres (datatype property); FR-9,M,lab
+Specimen,qudt:quantityValue,FALSE,TRUE,,,QuantityOfKind,,,area mass; FR-9,O,lab
+QuantityValue,qudt:hasQuantityKind,FALSE,FALSE,IRI,,,,,"O in general; M where a quantity kind is asked for (room volume, area mass); FR-9",O,lab
+QuantityValue,qudt:value,TRUE,FALSE,Literal,,,,,FR-9,M,lab
+QuantityValue,qudt:hasUnit,TRUE,FALSE,IRI,,,,,FR-9,M,lab
+Room,dct:title,FALSE,FALSE,Literal,xsd:string,,,,FR-9,R,lab
+Room,qudt:quantityValue,FALSE,TRUE,,,QuantityOfKind,,,volume; FR-9,R,lab
+Room,dct:description,FALSE,FALSE,Literal,xsd:string,,,,FR-9,O,lab
+Excitation,dct:description,FALSE,FALSE,Literal,xsd:string,,,,type and source; FR-9,R,lab
+Condition,sosa:observedProperty,TRUE,FALSE,IRI,,,,,FR-9,M,lab
+Condition,sosa:hasSimpleResult,TRUE,FALSE,Literal,xsd:integer|xsd:decimal|xsd:double,,,,FR-9,M,lab
+Condition,qudt:hasUnit,TRUE,FALSE,IRI,,,,,FR-9,M,lab
+Sensor,dct:title,TRUE,FALSE,Literal,xsd:string,,,,FR-9,M,lab
+Sensor,dct:description,FALSE,FALSE,Literal,xsd:string,,,,FR-9,R,lab
+Procedure,dct:description,TRUE,FALSE,Literal,xsd:string,,,,"categorical settings of the method; FR-9, FR-10",M,lab
+Procedure,m4i:hasParameter,FALSE,TRUE,,,Parameter,,,"FR-9, FR-10",R,lab
+Procedure,dct:conformsTo,FALSE,TRUE,,,,,,FR-9,O,lab
+Parameter,dct:title,TRUE,FALSE,Literal,xsd:string,,,,"FR-9, FR-10",M,lab
+Parameter,m4i:hasNumericalValue,TRUE,FALSE,Literal,xsd:decimal|xsd:double|xsd:float,,,,"FR-9, FR-10",M,lab
+Parameter,m4i:hasUnit,TRUE,FALSE,IRI,,,,,"FR-9, FR-10",M,lab
+Link,oa:hasBody,TRUE,FALSE,IRI,,,,,measurement; FR-5,M,association
+Link,oa:hasTarget,TRUE,FALSE,,,Target,,,"the element with its state at link time; FR-5, FR-6",M,association
+Target,oa:hasSource,TRUE,FALSE,,,BuildingElement,,,the element; FR-5,M,association
+Target,oa:hasState,FALSE,FALSE,,,State,,,state of the element at link time; FR-6,R,association
+State,spdx:checksum,TRUE,FALSE,,,Checksum,,,digest of the model file; FR-6,M,association
+State,ex:elementFingerprint,FALSE,FALSE,,,Checksum,,,SHA-256 over GlobalId|class|material|bounding box; FR-6,R,association
+Link,dct:description,FALSE,FALSE,Literal,xsd:string,,,,"whether the element was accepted by the tool or chosen by a person, and on which context; FR-10",R,association
+Link,prov:wasGeneratedBy,TRUE,FALSE,,,RegistrationActivity,,,"the activity that made the link; FR-6, FR-10",M,association
+RegistrationActivity,prov:endedAtTime,TRUE,FALSE,Literal,xsd:dateTime,,,,time the link was made; FR-6,M,association
+RegistrationActivity,prov:wasAssociatedWith,TRUE,TRUE,,,,,,the tool (software agent) and any person who chose the element; FR-10,M,association
+SoftwareAgent,rdfs:label,FALSE,FALSE,Literal,xsd:string,,,,tool that made the link: name; FR-10,R,association
+SoftwareAgent,schema:softwareVersion,FALSE,FALSE,Literal,xsd:string,,,,tool version; FR-10,R,association
+SoftwareAgent,schema:url,FALSE,FALSE,IRI,,,,,where the tool is found; FR-10,R,association
+SoftwareAgent,dct:creator,FALSE,FALSE,IRI,,,,,author of the tool as ORCID where the person has one and agrees; FR-10,R,association
+BuildingElement,dct:identifier,TRUE,FALSE,Literal,xsd:string,,GLOBALID,pattern,IFC GlobalId; FR-5,M,association
+BuildingElement,rdf:type,TRUE,FALSE,IRI,,,,,IFC class; FR-5,M,association
+BuildingElement,dct:isPartOf,TRUE,FALSE,,,BuildingModel,,,FR-6,M,association
+BuildingModel,dcat:downloadURL,TRUE,FALSE,IRI,,,,,FR-6,M,association

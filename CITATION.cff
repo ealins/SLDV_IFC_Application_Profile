@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this application profile, please cite it as below."
+title: "SLDV–IFC Application Profile (NFDI4Ing variant)"
+version: "0.7.1"
+date-released: 2026-11-29
+type: dataset
+authors:
+  - family-names: Sapkota
+    given-names: Ealin
+    affiliation: "Hochschule für Technik Stuttgart"
+license: CC-BY-4.0

@@ -1,0 +1,13 @@
+# CQ: CQ5
+# FR: FR-5
+# Question: Which element does each measurement belong to, and which measurements belong to each element?
+# Expected: One element per measurement; for each element, its measurements and their number
+# Rows: measurements
+# Required: element, count
+# Needs: ifc
+# Classes: Link, Building element
+# Shapes: Link, Target, BuildingElement
+SELECT ?m ?element ?count WHERE {
+  ?l a oa:Annotation ; oa:hasBody ?m ; oa:hasTarget/oa:hasSource ?element .
+  { SELECT ?element (COUNT(DISTINCT ?l2) AS ?count) WHERE { ?l2 a oa:Annotation ; oa:hasTarget/oa:hasSource ?element } GROUP BY ?element }
+}
