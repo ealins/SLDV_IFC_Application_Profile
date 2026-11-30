@@ -5,7 +5,7 @@
 # Rows: campaign
 # Required: person
 # Declared: time=prov:endedAtTime
-# Classes: Metadata record, Producing activity
+# Classes: Campaign record, Producing activity
 # Shapes: Campaign, Activity
 SELECT ?campaign ?person ?time WHERE {
   ?campaign a dcat:DatasetSeries ; prov:wasGeneratedBy ?a .

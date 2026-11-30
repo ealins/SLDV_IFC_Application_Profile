@@ -180,9 +180,9 @@ def _lab_traces(view, lo, hi) -> list:
     mid = lo[1]
     front, back = lo[1] - 0.6, hi[1] + 0.6
     xs_ = np.linspace(lo[0] + 0.3, hi[0] - 0.3, 7)
-    marks = [("Metadata record", "dcat:DatasetSeries", view.metadata_record(), (xs_[0], mid, zt), "#e8f0fa"),
+    marks = [("Campaign record", "dcat:DatasetSeries", view.metadata_record(), (xs_[0], mid, zt), "#e8f0fa"),
              ("Producing activity", "prov:Activity", view.activity(), (xs_[1], mid, zt), "#e8f0fa"),
-             ("Method", "m4i:Method", view.method(), (xs_[2], mid, zt), "#e8f0fa"),
+             ("Procedure", "m4i:Method", view.method(), (xs_[2], mid, zt), "#e8f0fa"),
              ("Specimen", "sosa:Sample", view.specimen(), (xs_[3], mid, zt), "#e8f0fa"),
              ("Sensors", "sosa:Sensor", view.sensors(), (xs_[4], front, zt), "#4da3ff"),
              ("Conditions", "sosa:Observation", cond, (xs_[5], front, zt), "#62D6C8"),
@@ -431,6 +431,9 @@ def _attribute_explorer(result: dict) -> None:
     terms = attrs.class_terms(path)
     if terms:
         c2.markdown(f"Class term: **{terms}**")
+    used = [v for v in dict.fromkeys(df["Vocabulary"]) if v] if "Vocabulary" in df.columns else []
+    if used:
+        c2.caption("Vocabularies used for the attributes below: " + ", ".join(used) + ". The class term is the type of the node; its attributes can come from other vocabularies, for example the link to the producing activity is a PROV-O property.")
     st.dataframe(df[cols], use_container_width=True, hide_index=True, height=min(60 + 35 * len(df), 520))
     st.caption("Vocabulary and Property name the vocabulary term that carries the attribute, for example PROV-O: prov:wasGeneratedBy. Level is from the description set (S3): M mandatory, R recommended, O optional. State: present, declared absent (a field the record declares absent) or missing.")
 
@@ -609,7 +612,7 @@ def render() -> None:
             seconds = st.number_input("Duration (s)", 2.0, 120.0, 20.0, 1.0)
         with x5.expander("Display", expanded=False):
             setting = st.checkbox("Test context", True,
-                                  help="Receiving room on the scanned side and sender room behind the wall; the record classes (metadata record, activity, method, specimen, sensors, conditions, excitation) are markers above the wall. Hover for what the record states. "
+                                  help="Receiving room on the scanned side and sender room behind the wall; the record classes (campaign record, producing activity, procedure, specimen, sensors, conditions, excitation) are markers above the wall. Hover for what the record states. "
                                        "The room depths follow the stated volumes; widths and heights are assumed. The markers stand for record content, not for positions.")
             display = st.radio("Display", ["Measured points", "IDW estimate", "Both"], index=2,
                                help="IDW estimate: the surface is interpolated from the measured points (inverse distance, 6 nearest points, power 2) and left empty far from any point. It is an estimate, not measured data.")

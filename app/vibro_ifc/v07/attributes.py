@@ -20,17 +20,24 @@ VOCABULARY = {"dct": "DCMI Terms", "dcat": "DCAT", "sosa": "SOSA", "prov": "PROV
 
 # The class term of each node of the domain model and the vocabulary it comes from.
 CLASS_TERM = {
-    "Metadata record": "dcat:DatasetSeries",
-    "Metadata record > Producing activity": "prov:Activity",
-    "Metadata record > Producing activity > Specimen": "sosa:Sample",
-    "Metadata record > Producing activity > Rooms": "sosa:FeatureOfInterest",
-    "Metadata record > Producing activity > Excitation and conditions": "sosa:Actuation, sosa:Observation",
-    "Metadata record > Producing activity > Sensors": "sosa:Sensor",
-    "Metadata record > Producing activity > Method": "m4i:Method",
+    "Campaign record": "dcat:DatasetSeries",
+    "Campaign record > Producing activity (test)": "prov:Activity",
+    "Campaign record > Producing activity (test) > Specimen": "sosa:Sample",
+    "Campaign record > Producing activity (test) > Room": "sosa:FeatureOfInterest",
+    "Campaign record > Producing activity (test) > Excitation": "sosa:Actuation",
+    "Campaign record > Producing activity (test) > Condition": "sosa:Observation",
+    "Campaign record > Producing activity (test) > Agent": "prov:Person",
     "Measurement (selected point)": "dcat:Dataset",
+    "Measurement (selected point) > Observed property": "qudt:QuantityKind",
     "Measurement (selected point) > Data file": "dcat:Distribution",
+    "Measurement (selected point) > Sensor": "sosa:Sensor",
+    "Measurement (selected point) > Procedure": "m4i:Method",
+    "Measurement (selected point) > Procedure > Parameter": "m4i:NumericalVariable",
     "Link (selected point)": "oa:Annotation",
-    "Link (selected point) > Building element and model": "oa:SpecificResource, oa:State",
+    "Link (selected point) > Building element": "oa:SpecificResource",
+    "Link (selected point) > Building element > Building model": "oa:State",
+    "Link (selected point) > Producing activity (registration)": "prov:Activity, m4i:ProcessingStep",
+    "Link (selected point) > Producing activity (registration) > Agent": "prov:SoftwareAgent",
 }
 
 
@@ -45,22 +52,33 @@ def _prop_cell(prop: str) -> str:
 
 def class_terms(path: str) -> str:
     """The class terms of a node of the domain model, each with its vocabulary: 'prov:Activity (PROV-O)'."""
-    return ", ".join(f"{t} ({vocabulary_of(t)})" for t in CLASS_TERM.get(path, "").split(", ") if t)
+    groups: dict[str, list[str]] = {}
+    for t in (x for x in CLASS_TERM.get(path, "").split(", ") if x):
+        groups.setdefault(vocabulary_of(t), []).append(t)
+    return "; ".join(f"{', '.join(ts)} ({v})" for v, ts in groups.items())
 
 
+# The tree of S2 (Figure 1): the campaign record with its test, the measurement with what it depends on, the link with what it depends on.
 HIERARCHY = [
     "Overview",
-    "Metadata record",
-    "Metadata record > Producing activity",
-    "Metadata record > Producing activity > Specimen",
-    "Metadata record > Producing activity > Rooms",
-    "Metadata record > Producing activity > Excitation and conditions",
-    "Metadata record > Producing activity > Sensors",
-    "Metadata record > Producing activity > Method",
+    "Campaign record",
+    "Campaign record > Producing activity (test)",
+    "Campaign record > Producing activity (test) > Specimen",
+    "Campaign record > Producing activity (test) > Room",
+    "Campaign record > Producing activity (test) > Excitation",
+    "Campaign record > Producing activity (test) > Condition",
+    "Campaign record > Producing activity (test) > Agent",
     "Measurement (selected point)",
+    "Measurement (selected point) > Observed property",
     "Measurement (selected point) > Data file",
+    "Measurement (selected point) > Sensor",
+    "Measurement (selected point) > Procedure",
+    "Measurement (selected point) > Procedure > Parameter",
     "Link (selected point)",
-    "Link (selected point) > Building element and model",
+    "Link (selected point) > Building element",
+    "Link (selected point) > Building element > Building model",
+    "Link (selected point) > Producing activity (registration)",
+    "Link (selected point) > Producing activity (registration) > Agent",
 ]
 
 
@@ -147,10 +165,8 @@ class View:
 
     def activity(self):
         a = self.one(self.camp, "prov:wasGeneratedBy")
-        person = next((self.label(p) for p in self.many(a, "prov:wasAssociatedWith") if (p, None, URIRef(expand("prov:Person"))) in self.g or self.label(p)), None)
         meth = self.one(a, "m4i:realizesMethod")
         return [self.row("Description", self.text(a, "dct:description"), "Activity", "dct:description"),
-                self.row("Person responsible", person, "Activity", "prov:wasAssociatedWith"),
                 self.row("End time", self.text(a, "prov:endedAtTime"), "Activity", "prov:endedAtTime"),
                 self.row("Method", self.text(meth, "dct:description"), "Activity", "m4i:realizesMethod"),
                 self.row("Investigates", self.label(self.one(a, "m4i:investigates")), "Activity", "m4i:investigates"),
@@ -192,6 +208,56 @@ class View:
                 rows.append(self.row({"Temperature": "Temperature", "RelativeHumidity": "Relative humidity", "AtmosphericPressure": "Air pressure"}.get(str(prop).rsplit("/", 1)[-1], str(prop).rsplit("/", 1)[-1]),
                                      self.qty(p), "Condition", "sosa:hasSimpleResult"))
         return rows
+
+    def agent(self):
+        """The person responsible for the test (S2: Producing activity (test) carried out by Agent)."""
+        a = self._activity()
+        ps = sorted(self.many(a, "prov:wasAssociatedWith"), key=str)
+        return [self.row("Person responsible", self.label(p), "Activity", "prov:wasAssociatedWith") for p in ps] or [self.row("Person responsible", None, "Activity", "prov:wasAssociatedWith")]
+
+    def excitation(self):
+        return [r for r in self.excitation_conditions() if r["Attribute"].lower().startswith("excitation")]
+
+    def condition(self):
+        exc = self.excitation()
+        return [r for r in self.excitation_conditions() if r not in exc] or [self.row("Conditions", None, "Condition", "sosa:hasSimpleResult")]
+
+    def observed_property(self, index):
+        m = self.point(index)
+        prop = self.one(m, "sosa:observedProperty")
+        pt = next(p for p in self.r["points"] if p.index == index)
+        return [self.row("Observed property", str(prop).rsplit("/", 1)[-1] if prop is not None else None, "VibrationMeasurement", "sosa:observedProperty"),
+                self.row("Quantity", "mechanical mobility (velocity per force), m/s/N", "VibrationMeasurement", "sosa:observedProperty"),
+                self.row("Frequency range", f"{pt.freq[0]:g} to {pt.freq[-1]:g} Hz, step {pt.freq[1] - pt.freq[0]:g} Hz, {len(pt.freq)} lines", "VibrationMeasurement", "sosa:observedProperty")]
+
+    def parameter(self, proc=None):
+        proc = proc or next(iter(self.g.objects(None, URIRef(expand("sosa:usedProcedure")))), None)
+        return [self.row(self.label(p) or "Parameter", self.qty(p), "Parameter", "m4i:hasNumericalValue") for p in sorted(self.many(proc, "m4i:hasParameter"), key=str)] \
+            or [self.row("Parameters", None, "Parameter", "m4i:hasNumericalValue")]
+
+    def registration_activity(self, index):
+        l = self.link(index)
+        if l is None:
+            return self.link_rows(index)[:1]
+        act = self.one(l, "prov:wasGeneratedBy")
+        meth = self.one(act, "m4i:realizesMethod")
+        tol = next((self.qty(p) for p in self.many(meth, "m4i:hasParameter") if "position" in (self.label(p) or "").lower()), None)
+        return [self.row("Registration (method)", self.text(meth, "dct:description"), "Activity", "m4i:realizesMethod"),
+                self.row("Position tolerance", tol, "Procedure", "m4i:hasParameter"),
+                self.row("End time", self.text(act, "prov:endedAtTime"), "Activity", "prov:endedAtTime")]
+
+    def registration_agent(self, index):
+        l = self.link(index)
+        if l is None:
+            return self.link_rows(index)[:1]
+        act = self.one(l, "prov:wasGeneratedBy")
+        out = []
+        for ag in sorted(self.many(act, "prov:wasAssociatedWith"), key=str):
+            out += [self.row("Software agent", self.label(ag), "Activity", "prov:wasAssociatedWith"),
+                    self.row("Version", self.text(ag, "schema:softwareVersion"), "Activity", "schema:softwareVersion"),
+                    self.row("Address", self.text(ag, "schema:url"), "Activity", "schema:url"),
+                    self.row("Author", self.text(ag, "dct:creator"), "Activity", "dct:creator")]
+        return out or [self.row("Agent", None, "Activity", "prov:wasAssociatedWith")]
 
     def sensors(self):
         ss = sorted(set(self.g.objects(None, URIRef(expand("sosa:madeBySensor")))), key=str)
@@ -251,20 +317,26 @@ class View:
                 if m["status"] == "locked" and n is not None and pos.get("on_face") and not pos["on_face"][n]:
                     why = "none: this point is not on the face of the locked element"
             return [{"Attribute": "Link", "Vocabulary": "Web Annotation", "Property": "oa:Annotation", "Value": why, "Level": "O", "State": "not stated"}]
+        m = self.one(l, "oa:hasBody")
         el = self.one(self.one(l, "oa:hasTarget"), "oa:hasSource")
-        act = self.one(l, "prov:wasGeneratedBy")
-        meth = self.one(act, "m4i:realizesMethod")
-        tol = next((self.qty(p) for p in self.many(meth, "m4i:hasParameter") if "position" in (self.label(p) or "").lower()), None)
         check = [f"{self.label(v)}: {self.qty(v)}" for v in sorted(self.many(l, "ex:checkResult"), key=str)] + [self.text(l, "dct:description") or ""]
-        rows = [self.row("Element (IFC GlobalId)", self.text(el, "dct:identifier"), "BuildingElement", "dct:identifier"),
-                self.row("Registration", self.text(meth, "dct:description"), "Activity", "m4i:realizesMethod"),
-                self.row("Position tolerance", tol, "Procedure", "m4i:hasParameter"),
-                self.row("Linked at", self.text(act, "prov:endedAtTime"), "Activity", "prov:endedAtTime")]
+        rows = [self.row("Link", str(l).rsplit("/", 1)[-1], "Link", "oa:Annotation"),
+                self.row("From (measurement)", point_name(self.test, index), "Link", "oa:hasBody"),
+                self.row("To (IFC GlobalId)", self.text(el, "dct:identifier"), "BuildingElement", "dct:identifier")]
         for i, c in enumerate(check):
             rows.append(self.row("Check result" if i == 0 else "", c, "Link", "ex:checkResult"))
         return rows
 
-    def element_model(self, index):
+    def building_element(self, index):
+        l = self.link(index)
+        if l is None:
+            return self.link_rows(index)[:1]
+        el = self.one(self.one(l, "oa:hasTarget"), "oa:hasSource")
+        return [self.row("Element class", str(next(self.g.objects(el, URIRef(expand("rdf:type"))), "")).rsplit("/", 1)[-1], "BuildingElement", "rdf:type"),
+                self.row("GlobalId", self.text(el, "dct:identifier"), "BuildingElement", "dct:identifier"),
+                self.row("Part of (model file)", self.text(self.one(el, "dct:isPartOf"), "dcat:downloadURL"), "BuildingElement", "dct:isPartOf")]
+
+    def building_model(self, index):
         l = self.link(index)
         if l is None:
             return self.link_rows(index)[:1]
@@ -273,36 +345,45 @@ class View:
         model = self.one(el, "dct:isPartOf")
         st = self.one(tg, "oa:hasState")
         fp = self.one(st, "ex:elementFingerprint")
-        return [self.row("Element class", str(next(self.g.objects(el, URIRef(expand("rdf:type"))), "")).rsplit("/", 1)[-1], "BuildingElement", "rdf:type"),
-                self.row("GlobalId", self.text(el, "dct:identifier"), "BuildingElement", "dct:identifier"),
-                self.row("Model file", self.text(model, "dcat:downloadURL"), "BuildingModel", "dcat:downloadURL"),
-                self.row("Model state at linking (SHA-256)", self.sha(st), "State", "spdx:checksum"),
+        return [self.row("Model file", self.text(model, "dcat:downloadURL"), "BuildingModel", "dcat:downloadURL"),
+                self.row("Model state at registration (SHA-256)", self.sha(st), "State", "spdx:checksum"),
                 self.row("Element fingerprint (SHA-256)", self.text(fp, "spdx:checksumValue"), "State", "ex:elementFingerprint")]
 
     def overview(self, index):
         out = []
-        for title, rows in (("Metadata record", self.metadata_record()[:5]), ("Specimen", self.specimen()[:5]), ("Measurement", self.measurement(index)[:4]),
+        for title, rows in (("Campaign record", self.metadata_record()[:5]), ("Specimen", self.specimen()[:5]), ("Measurement", self.measurement(index)[:4]),
                             ("Data file", self.data_file(index)[:2] + self.data_file(index)[-1:]), ("Link", self.link_rows(index)[:1] + self.link_rows(index)[4:5])):
             out += [{**r, "Class": title} for r in rows]
         return out
 
 
 def rows_for(view: View, path: str, index: int) -> list[dict[str, str]]:
+    A = "Campaign record > Producing activity (test)"
+    M = "Measurement (selected point)"
+    L = "Link (selected point)"
+    R = L + " > Producing activity (registration)"
     table = {
-        "Metadata record": view.metadata_record,
-        "Metadata record > Producing activity": view.activity,
-        "Metadata record > Producing activity > Specimen": view.specimen,
-        "Metadata record > Producing activity > Rooms": view.rooms,
-        "Metadata record > Producing activity > Excitation and conditions": view.excitation_conditions,
-        "Metadata record > Producing activity > Sensors": view.sensors,
-        "Metadata record > Producing activity > Method": view.method,
+        "Campaign record": view.metadata_record,
+        A: view.activity,
+        A + " > Specimen": view.specimen,
+        A + " > Room": view.rooms,
+        A + " > Excitation": view.excitation,
+        A + " > Condition": view.condition,
+        A + " > Agent": view.agent,
+        M + " > Sensor": view.sensors,
+        M + " > Procedure": view.method,
+        M + " > Procedure > Parameter": view.parameter,
     }
     point = {
         "Overview": view.overview,
-        "Measurement (selected point)": view.measurement,
-        "Measurement (selected point) > Data file": view.data_file,
-        "Link (selected point)": view.link_rows,
-        "Link (selected point) > Building element and model": view.element_model,
+        M: view.measurement,
+        M + " > Observed property": view.observed_property,
+        M + " > Data file": view.data_file,
+        L: view.link_rows,
+        L + " > Building element": view.building_element,
+        L + " > Building element > Building model": view.building_model,
+        R: view.registration_activity,
+        R + " > Agent": view.registration_agent,
     }
     return table[path]() if path in table else point[path](index)
 
