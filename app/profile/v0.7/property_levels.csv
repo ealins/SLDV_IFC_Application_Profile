@@ -6,7 +6,6 @@ Campaign,dct:modified,R,core
 Campaign,dct:creator,R,core
 Campaign,dct:spatial,R,core
 Campaign,prov:wasGeneratedBy,R,lab
-Campaign,ex:fieldState,O,core
 VibrationMeasurement,dct:identifier,M,core
 VibrationMeasurement,dcat:inSeries,M,core
 VibrationMeasurement,geo:hasGeometry,R,core

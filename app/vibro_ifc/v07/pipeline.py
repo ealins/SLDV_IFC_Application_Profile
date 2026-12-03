@@ -53,7 +53,7 @@ def run(txt_files: dict[str, bytes], ctx: dict[str, Any], ifc_name: str | None =
         if match["status"] == "locked":
             link_docs = linkmod.build(match, ifc_name or "model.ifc", ifc_bytes, ctx, points, built["ids"], built["test"])
     graph = _graph(list(docs.values()) + list(link_docs.values()))
-    validation = shapes.validate(graph, ctx.get("field_states"))
+    validation = shapes.validate(graph)
     # virtual wall only: without an IFC, do the points fit the lab-form box under the stated axes?  With an IFC the position check of the match
     # (points on the face of the element) is the test, and the lab-form box is not the wall shown in the view.  (matcher result, outside the shapes)
     validation["frame"] = matcher.frame_check(points, ctx) if ifc_bytes is None else None

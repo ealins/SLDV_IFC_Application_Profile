@@ -186,8 +186,5 @@ def build(ctx: dict[str, Any], points: list[ScanPoint], *, with_context: bool = 
         camp["dct:references"] = [{"@id": f"file:{r}"} for r in ctx["references"]]
     if with_context:
         camp["prov:wasGeneratedBy"] = {"@id": ids["activity"]}
-    states = ctx.get("field_states") or {}
-    if states:
-        camp["ex:fieldState"] = [f"{k}: {v}" for k, v in states.items()]
     campaign = {"@context": CONTEXT, "@graph": [camp] + lab}
     return {"test": test, "campaign": campaign, "points": docs, "ids": ids}

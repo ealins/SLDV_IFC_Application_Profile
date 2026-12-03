@@ -387,14 +387,14 @@ def _evaluation_view(result: dict, state: dict) -> None:
     """Three checks of the profile on this build: conformance (SHACL), fitness (competency questions) and change detection."""
     from vibro_ifc.v07 import evaluate as ev
 
-    icon = {"PASS": "✅", "DECLARED": "🟡", "FAIL": "❌", "N/A": "➖"}
-    st.caption("The profile is evaluated on its own requirements: records conform to the shapes, answer the competency questions of S1.5, and a change in an input is flagged. "
+    icon = {"PASS": "✅", "PARTIAL": "🟡", "FAIL": "❌", "N/A": "➖"}
+    st.caption("The profile is evaluated on its own requirements: records conform to the shapes, answer the competency questions, and a change in an input is flagged. "
                "Questions that need an IFC are not applicable when the build has none.")
     conf = ev.conformance(result)
-    st.markdown(f"**1. Conformance (SHACL, S3)** {icon[conf['status']]} {conf['detail']}")
+    st.markdown(f"**1. Conformance (SHACL)** {icon[conf['status']]} {conf['detail']}")
     cqs = ev.run_cqs(result)
     n = lambda k: sum(1 for c in cqs if c["Status"] == k)
-    st.markdown(f"**2. Fitness (competency questions as SPARQL, S1.5)** {n('PASS')} met, {n('DECLARED')} met with a declared absence, {n('FAIL')} not met, {n('N/A')} not applicable")
+    st.markdown(f"**2. Fitness (competency questions as SPARQL)** {n('PASS')} met, {n('PARTIAL')} met with a recommended value missing, {n('FAIL')} not met, {n('N/A')} not applicable")
     st.dataframe(pd.DataFrame([{**{"": icon[c["Status"]]}, **{k: v for k, v in c.items() if k != "table"}} for c in cqs]), use_container_width=True, hide_index=True)
     pick = st.selectbox("Show the answer of", [c["CQ"] for c in cqs])
     cq = next(c for c in cqs if c["CQ"] == pick)
@@ -415,7 +415,7 @@ def _evaluation_view(result: dict, state: dict) -> None:
 
 
 def _attribute_explorer(result: dict) -> None:
-    """The attributes of the records as plain rows, arranged by the classes of the domain model (S2). Level: M mandatory, R recommended, O optional."""
+    """The attributes of the records as plain rows, arranged by the classes of the domain model. Level: M mandatory, R recommended, O optional."""
     st.markdown("**Attributes**")
     c1, c2 = st.columns([1, 2])
     opts = [p.index for p in result["points"]]
@@ -423,7 +423,7 @@ def _attribute_explorer(result: dict) -> None:
     cur = cur if cur in opts else opts[0]
     c1.markdown(f"Point: **P{cur:03d}**")
     c1.caption("Chosen in the point selector above the 3D view.")
-    path = c2.selectbox("Class (S2 dependency tree)", attrs.HIERARCHY)
+    path = c2.selectbox("Class (dependency tree)", attrs.HIERARCHY)
     view = attrs.View(result, result.get("graph") or __import__("vibro_ifc.v07.evaluate", fromlist=["x"]).graph_of(result))
     rows = attrs.rows_for(view, path, cur)
     df = pd.DataFrame(rows)
@@ -435,9 +435,9 @@ def _attribute_explorer(result: dict) -> None:
         c2.markdown("  \n".join(info))
     used = [v for v in dict.fromkeys(df["Vocabulary"]) if v] if "Vocabulary" in df.columns else []
     if used:
-        c2.caption("Vocabularies used for the attributes below: " + ", ".join(used) + ". The vocabulary class is the class the profile takes for this S2 class; its attributes can come from other vocabularies, for example the link to the producing activity is a PROV-O property.")
+        c2.caption("Vocabularies used for the attributes below: " + ", ".join(used) + ". The vocabulary class is the class the profile takes for this class; its attributes can come from other vocabularies, for example the link to the producing activity is a PROV-O property.")
     st.dataframe(df[cols], use_container_width=True, hide_index=True, height=min(60 + 35 * len(df), 520))
-    st.caption("Vocabulary and Property name the vocabulary term that carries the attribute, for example PROV-O: prov:wasGeneratedBy. Level is from the description set (S3): M mandatory, R recommended, O optional. State: present, declared absent (a field the record declares absent) or missing.")
+    st.caption("Vocabulary and Property name the vocabulary term that carries the attribute, for example PROV-O: prov:wasGeneratedBy. Level is from the description set: M mandatory, R recommended, O optional. State: present, missing (M or R) or not stated (O).")
 
 
 @st.cache_data(show_spinner=False)
@@ -533,7 +533,7 @@ def render() -> None:
     a.metric("Point records", len(result["points"]))
     b.metric("Violations (M)", val["counts"]["Violation"])
     c.metric("Warnings (R)", val["counts"]["Warning"])
-    d.metric("Declared absent", val["counts"]["declared"])
+    d.metric("Info (O)", val["counts"]["Info"])
     e.metric("Links", (len(result["links"]) - (1 if "specimen_association" in result["links"] else 0)) if result["with_ifc"] else "n/a (no IFC)")
     if result["with_ifc"]:
         f6.metric("IFC fit", (f"{fit['severity']}: {fit['category']}" if fit else "Belongs"), help="Does the IFC belong to this record? A result of the matcher (outside the profile): Violation when nothing in the model can be the specimen (class, size or position), Warning when a person has to decide.")
@@ -677,8 +677,8 @@ def render() -> None:
                         st.session_state["v07"] = {**state, "result": new, "zip": pipeline.to_zip(new)}
                         st.rerun()
     with t3:
-        st.caption(f"Checked against: {result['validation'].get('profile', 'NFDI4Ing variant v0.7')}. Flat shapes derived from the NFDI4Ing profile; the file-layout shapes are applied next to it.")
-        st.write(f"Shapes checked: {', '.join(val['groups'])}; nodes checked: {val['nodes_checked']}. M missing is a violation, R missing is a warning, O is not reported; a field declared absent or unresolved in the campaign record is shown as declared.")
+        st.caption(f"Checked against: {result['validation'].get('profile', 'SLDV-IFC profile v0.7')}. Flat shapes derived from the NFDI4Ing profile; the file-layout shapes are applied next to it.")
+        st.write(f"Shapes checked: {', '.join(val['groups'])}; nodes checked: {val['nodes_checked']}. M missing is a violation, R missing is a warning, O is not reported.")
         st.dataframe(pd.DataFrame(val["results"] or [{"severity": "none"}]), use_container_width=True, hide_index=True)
         if result["with_ifc"]:
             st.write("**IFC fit** (does the IFC belong to this record?). This is a result of the matcher, outside the SHACL shapes: the records stay valid, but no link is written when the model does not fit.")

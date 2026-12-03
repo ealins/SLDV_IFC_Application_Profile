@@ -18,19 +18,19 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/vibro/profile/nfdi4ing> a owl:Ontology ;
-    rdfs:comment "SLDV-IFC profile v0.7, NFDI4Ing variant. Record profiles: shape/Campaign, shape/SLDVMeasurement (child of shape/VibrationMeasurement), shape/Link. For the NFDI4Ing Metadata Profile Service use profile/service_export/ (one profile per file)."@en ;
+    rdfs:comment "SLDV-IFC profile v0.7. Record profiles: shape/Campaign, shape/SLDVMeasurement (child of shape/VibrationMeasurement), shape/Link. For the NFDI4Ing Metadata Profile Service use profile/service_export/ (one profile per file)."@en ;
     owl:imports <https://w3id.org/nfdi4ing/profiles/e4c61cb8-52e4-4b18-9e53-e3a99ed87f95/> .
 
 <https://example.org/vibro/shape/Campaign> a sh:NodeShape ;
     rdfs:label "Campaign"@en ;
-    sh:property [ rdfs:comment "Trace: subject concepts from a controlled vocabulary, preferably FINDEX Bau (Fraunhofer IRB); findability, FAIR F2"@en ;
+    sh:property [ rdfs:comment "subject concepts from a controlled vocabulary, preferably FINDEX Bau (Fraunhofer IRB); findability, FAIR F2"@en ;
             sh:description "Subject keywords from a controlled vocabulary, preferably FINDEX Bau (e.g. vibration, wall)."@en ;
             sh:message "Campaign: dcat:theme (O)" ;
             sh:name "theme"@en ;
             sh:nodeKind sh:IRI ;
             sh:path dcat:theme ;
             sh:severity sh:Info ],
-        [ rdfs:comment "Trace: IRI of the licence or declared absent; FR-7; FAIR R1.1"@en ;
+        [ rdfs:comment "IRI of the licence; FAIR R1.1"@en ;
             sh:description "Licence under which the records and data may be reused (IRI, e.g. CC BY 4.0)."@en ;
             sh:maxCount 1 ;
             sh:message "Campaign: dct:license (R)" ;
@@ -39,7 +39,7 @@
             sh:nodeKind sh:IRI ;
             sh:path dct:license ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: laboratory context; FR-4"@en ;
+        [ rdfs:comment "laboratory context"@en ;
             sh:class prov:Activity ;
             sh:description "The laboratory test that produced the measurements (activity with time, person, specimen, rooms, conditions)."@en ;
             sh:maxCount 1 ;
@@ -49,22 +49,20 @@
             sh:node <https://example.org/vibro/shape/Activity> ;
             sh:path prov:wasGeneratedBy ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: FR-9"@en ;
-            sh:description "Where the test took place (laboratory or test facility)."@en ;
+        [             sh:description "Where the test took place (laboratory or test facility)."@en ;
             sh:maxCount 1 ;
             sh:message "Campaign: dct:spatial (R)" ;
             sh:minCount 1 ;
             sh:name "spatial"@en ;
             sh:path dct:spatial ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: FR-4"@en ;
-            sh:description "Person or laboratory that made the measurements."@en ;
+        [             sh:description "Person or laboratory that made the measurements."@en ;
             sh:message "Campaign: dct:creator (R)" ;
             sh:minCount 1 ;
             sh:name "creator"@en ;
             sh:path dct:creator ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: time of the last change of the campaign record; FR-4"@en ;
+        [ rdfs:comment "time of the last change of the campaign record"@en ;
             sh:datatype xsd:dateTime ;
             sh:description "Date and time of the last change to this campaign record."@en ;
             sh:maxCount 1 ;
@@ -73,14 +71,7 @@
             sh:name "modified"@en ;
             sh:path dct:modified ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: field and state, only for a recommended field that is declared absent or unresolved; FR-7"@en ;
-            sh:datatype xsd:string ;
-            sh:description "Only for a recommended field left empty: the field and whether it is absent or unresolved."@en ;
-            sh:message "Campaign: ex:fieldState (O)" ;
-            sh:name "fieldState"@en ;
-            sh:path ex:fieldState ;
-            sh:severity sh:Info ],
-        [ rdfs:comment "Trace: local identifier: the test name; the global identifier is the IRI of the record; FR-1; FAIR F1"@en ;
+        [ rdfs:comment "local identifier: the test name; the global identifier is the IRI of the record; FAIR F1"@en ;
             sh:datatype xsd:string ;
             sh:description "Name of the test, as used in the file names (e.g. CLT10-4-3_Empfang-ges_Shaker)."@en ;
             sh:maxCount 1 ;
@@ -93,7 +84,7 @@
 
 <https://example.org/vibro/shape/Link> a sh:NodeShape ;
     rdfs:label "Link"@en ;
-    sh:property [ rdfs:comment "Trace: measurement; FR-5"@en ;
+    sh:property [ rdfs:comment "measurement"@en ;
             sh:description "The measurement record that is linked."@en ;
             sh:maxCount 1 ;
             sh:message "Link: oa:hasBody (M)" ;
@@ -102,7 +93,7 @@
             sh:nodeKind sh:IRI ;
             sh:path oa:hasBody ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: whether the element was accepted by the tool or chosen by a person, and on which context; FR-10"@en ;
+        [ rdfs:comment "whether the element was accepted by the tool or chosen by a person, and on which context"@en ;
             sh:datatype xsd:string ;
             sh:description "How the element was chosen: accepted by the matching tool or chosen by a person, and on which context."@en ;
             sh:maxCount 1 ;
@@ -111,7 +102,7 @@
             sh:name "description"@en ;
             sh:path dct:description ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: the registration that made the link; FR-6, FR-10"@en ;
+        [ rdfs:comment "the registration that made the link"@en ;
             sh:class prov:Activity ;
             sh:description "When and by which tool or person the link was made."@en ;
             sh:maxCount 1 ;
@@ -121,7 +112,7 @@
             sh:node <https://example.org/vibro/shape/RegistrationActivity> ;
             sh:path prov:wasGeneratedBy ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: the element with its state at link time; FR-5, FR-6"@en ;
+        [ rdfs:comment "the element with its state at link time"@en ;
             sh:class oa:SpecificResource ;
             sh:description "The building element and its state at the time of linking."@en ;
             sh:maxCount 1 ;
@@ -130,7 +121,7 @@
             sh:name "hasTarget"@en ;
             sh:node [ a sh:NodeShape ;
                     rdfs:label "Target (inline)"@en ;
-                    sh:property [ rdfs:comment "Trace: the element; FR-5"@en ;
+                    sh:property [ rdfs:comment "the element"@en ;
                             sh:description "The building element (IFC GlobalId and class)."@en ;
                             sh:maxCount 1 ;
                             sh:message "Target: oa:hasSource (M)" ;
@@ -139,7 +130,7 @@
                             sh:node <https://example.org/vibro/shape/BuildingElement> ;
                             sh:path oa:hasSource ;
                             sh:severity sh:Violation ],
-                        [ rdfs:comment "Trace: state of the element at link time; FR-6"@en ;
+                        [ rdfs:comment "state of the element at link time"@en ;
                             sh:class oa:State ;
                             sh:description "State of the element and model at linking time (checksums), to detect later changes."@en ;
                             sh:maxCount 1 ;
@@ -148,7 +139,7 @@
                             sh:name "hasState"@en ;
                             sh:node [ a sh:NodeShape ;
                                     rdfs:label "State (inline)"@en ;
-                                    sh:property [ rdfs:comment "Trace: SHA-256 over GlobalId|class|material|bounding box; FR-6"@en ;
+                                    sh:property [ rdfs:comment "SHA-256 over GlobalId|class|material|bounding box"@en ;
                                             sh:class spdx:Checksum ;
                                             sh:description "Checksum over the element's GlobalId, class, material and bounding box at linking time."@en ;
                                             sh:maxCount 1 ;
@@ -157,16 +148,14 @@
                                             sh:name "elementFingerprint"@en ;
                                             sh:node [ a sh:NodeShape ;
                                                     rdfs:label "Checksum (inline)"@en ;
-                                                    sh:property [ rdfs:comment "Trace: FR-1; FR-6"@en ;
-                                                            sh:description "Checksum algorithm (e.g. SHA-256)."@en ;
+                                                    sh:property [                                                             sh:description "Checksum algorithm (e.g. SHA-256)."@en ;
                                                             sh:maxCount 1 ;
                                                             sh:message "Checksum: spdx:algorithm (M)" ;
                                                             sh:minCount 1 ;
                                                             sh:name "algorithm"@en ;
                                                             sh:path spdx:algorithm ;
                                                             sh:severity sh:Violation ],
-                                                        [ rdfs:comment "Trace: FR-1; FR-6"@en ;
-                                                            sh:description "Checksum value (hexadecimal)."@en ;
+                                                        [                                                             sh:description "Checksum value (hexadecimal)."@en ;
                                                             sh:maxCount 1 ;
                                                             sh:message "Checksum: spdx:checksumValue (M)" ;
                                                             sh:minCount 1 ;
@@ -176,7 +165,7 @@
                                                 <https://w3id.org/nfdi4ing/profiles/e4c61cb8-52e4-4b18-9e53-e3a99ed87f95/> ;
                                             sh:path ex:elementFingerprint ;
                                             sh:severity sh:Warning ],
-                                        [ rdfs:comment "Trace: digest of the model file; FR-6"@en ;
+                                        [ rdfs:comment "digest of the model file"@en ;
                                             sh:class spdx:Checksum ;
                                             sh:description "Checksum of the building model file at linking time."@en ;
                                             sh:maxCount 1 ;
@@ -185,16 +174,14 @@
                                             sh:name "checksum"@en ;
                                             sh:node [ a sh:NodeShape ;
                                                     rdfs:label "Checksum (inline)"@en ;
-                                                    sh:property [ rdfs:comment "Trace: FR-1; FR-6"@en ;
-                                                            sh:description "Checksum value (hexadecimal)."@en ;
+                                                    sh:property [                                                             sh:description "Checksum value (hexadecimal)."@en ;
                                                             sh:maxCount 1 ;
                                                             sh:message "Checksum: spdx:checksumValue (M)" ;
                                                             sh:minCount 1 ;
                                                             sh:name "checksumValue"@en ;
                                                             sh:path spdx:checksumValue ;
                                                             sh:severity sh:Violation ],
-                                                        [ rdfs:comment "Trace: FR-1; FR-6"@en ;
-                                                            sh:description "Checksum algorithm (e.g. SHA-256)."@en ;
+                                                        [                                                             sh:description "Checksum algorithm (e.g. SHA-256)."@en ;
                                                             sh:maxCount 1 ;
                                                             sh:message "Checksum: spdx:algorithm (M)" ;
                                                             sh:minCount 1 ;
@@ -213,16 +200,16 @@
 <https://example.org/vibro/shape/SLDVMeasurement> a sh:NodeShape ;
     rdfs:label "SLDVMeasurement"@en ;
     rdfs:comment "Child profile for scanning laser Doppler vibrometry: inherits VibrationMeasurement and narrows it to mechanical mobility at a recorded scan point."@en,
-        "Third record profile (29 Nov 2026): each measurement record is a root of its own (target dcat:Dataset, used only by measurement records) and names its campaign with dcat:inSeries. The NFDI4Ing Metadata Profile Service did not read an inverse path from the campaign."@en ;
+        "Third record profile: each measurement record is a root of its own (target dcat:Dataset, used only by measurement records) and names its campaign with dcat:inSeries. The NFDI4Ing Metadata Profile Service did not read an inverse path from the campaign."@en ;
     sh:node <https://example.org/vibro/shape/VibrationMeasurement> ;
-    sh:property [ rdfs:comment "Trace: the scan point: a scanning measurement is located by its point (narrowed from R); FR-5, FR-9"@en ;
+    sh:property [ rdfs:comment "the scan point: a scanning measurement is located by its point (narrowed from R)"@en ;
             sh:description "The scan point (required for a scanning measurement)."@en ;
             sh:message "SLDVMeasurement: geo:hasGeometry (M)" ;
             sh:minCount 1 ;
             sh:name "hasGeometry"@en ;
             sh:path geo:hasGeometry ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: mechanical mobility (velocity per force), quantitykind:MechanicalMobility; FR-3"@en ;
+        [ rdfs:comment "mechanical mobility (velocity per force), quantitykind:MechanicalMobility"@en ;
             sh:description "Fixed for laser Doppler vibrometry: mechanical mobility (velocity per force)."@en ;
             sh:hasValue <http://qudt.org/vocab/quantitykind/MechanicalMobility> ;
             sh:message "SLDVMeasurement: sosa:observedProperty (M)" ;
@@ -234,7 +221,7 @@
 
 <https://example.org/vibro/shape/Activity> a sh:NodeShape ;
     rdfs:label "Activity"@en ;
-    sh:property [ rdfs:comment "Trace: the specimen the test is about (m4i: object of research); FR-9"@en ;
+    sh:property [ rdfs:comment "the specimen the test is about (m4i: object of research)"@en ;
             sh:class sosa:Sample ;
             sh:description "The specimen (wall) that was tested."@en ;
             sh:maxCount 1 ;
@@ -244,7 +231,7 @@
             sh:node <https://example.org/vibro/shape/Specimen> ;
             sh:path m4i:investigates ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: laboratory rooms used by the test (sender, receiving); FR-9"@en ;
+        [ rdfs:comment "laboratory rooms used by the test (sender, receiving)"@en ;
             sh:class sosa:FeatureOfInterest ;
             sh:description "The laboratory rooms used (sender room, receiving room)."@en ;
             sh:message "Activity: prov:used (R)" ;
@@ -253,14 +240,14 @@
             sh:node <https://example.org/vibro/shape/TestContext> ;
             sh:path prov:used ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: person responsible; FR-4"@en ;
+        [ rdfs:comment "person responsible"@en ;
             sh:description "Person responsible for the test."@en ;
             sh:message "Activity: prov:wasAssociatedWith (R)" ;
             sh:minCount 1 ;
             sh:name "wasAssociatedWith"@en ;
             sh:path prov:wasAssociatedWith ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: time of the test; FR-4"@en ;
+        [ rdfs:comment "time of the test"@en ;
             sh:datatype xsd:dateTime ;
             sh:description "Date and time the test ended."@en ;
             sh:maxCount 1 ;
@@ -269,7 +256,7 @@
             sh:name "endedAtTime"@en ;
             sh:path prov:endedAtTime ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: excitation or condition; FR-9"@en ;
+        [ rdfs:comment "excitation or condition"@en ;
             sh:description "Excitation and ambient conditions of the test."@en ;
             sh:message "Activity: dct:hasPart (R)" ;
             sh:minCount 1 ;
@@ -280,7 +267,7 @@
 
 <https://example.org/vibro/shape/BuildingElement> a sh:NodeShape ;
     rdfs:label "BuildingElement"@en ;
-    sh:property [ rdfs:comment "Trace: IFC GlobalId; FR-5"@en ;
+    sh:property [ rdfs:comment "IFC GlobalId"@en ;
             sh:datatype xsd:string ;
             sh:description "IFC GlobalId of the element (22 characters)."@en ;
             sh:maxCount 1 ;
@@ -290,7 +277,7 @@
             sh:path dct:identifier ;
             sh:pattern "^[0-9A-Za-z_$]{22}$" ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: IFC class; FR-5"@en ;
+        [ rdfs:comment "IFC class"@en ;
             sh:description "IFC class of the element (buildingSMART bSDD IRI, e.g. IfcWall)."@en ;
             sh:maxCount 1 ;
             sh:message "BuildingElement: rdf:type (M)" ;
@@ -299,16 +286,14 @@
             sh:nodeKind sh:IRI ;
             sh:path rdf:type ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: FR-6"@en ;
-            sh:description "The building model file that contains the element."@en ;
+        [             sh:description "The building model file that contains the element."@en ;
             sh:maxCount 1 ;
             sh:message "BuildingElement: dct:isPartOf (M)" ;
             sh:minCount 1 ;
             sh:name "isPartOf"@en ;
             sh:node [ a sh:NodeShape ;
                     rdfs:label "BuildingModel (inline)"@en ;
-                    sh:property [ rdfs:comment "Trace: FR-6"@en ;
-                            sh:description "Where the building model file can be found."@en ;
+                    sh:property [                             sh:description "Where the building model file can be found."@en ;
                             sh:maxCount 1 ;
                             sh:message "BuildingModel: dcat:downloadURL (M)" ;
                             sh:minCount 1 ;
@@ -321,8 +306,7 @@
 
 <https://example.org/vibro/shape/DataFile> a sh:NodeShape ;
     rdfs:label "DataFile"@en ;
-    sh:property [ rdfs:comment "Trace: FR-1"@en ;
-            sh:description "Where the data file can be downloaded (or its file name next to the record)."@en ;
+    sh:property [             sh:description "Where the data file can be downloaded (or its file name next to the record)."@en ;
             sh:maxCount 1 ;
             sh:message "DataFile: dcat:downloadURL (M)" ;
             sh:minCount 1 ;
@@ -330,8 +314,7 @@
             sh:nodeKind sh:IRI ;
             sh:path dcat:downloadURL ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: FR-1"@en ;
-            sh:class spdx:Checksum ;
+        [             sh:class spdx:Checksum ;
             sh:description "Checksum of the data file, so a changed or replaced file can be detected."@en ;
             sh:maxCount 1 ;
             sh:message "DataFile: spdx:checksum (M)" ;
@@ -339,16 +322,14 @@
             sh:name "checksum"@en ;
             sh:node [ a sh:NodeShape ;
                     rdfs:label "Checksum (inline)"@en ;
-                    sh:property [ rdfs:comment "Trace: FR-1; FR-6"@en ;
-                            sh:description "Checksum value (hexadecimal)."@en ;
+                    sh:property [                             sh:description "Checksum value (hexadecimal)."@en ;
                             sh:maxCount 1 ;
                             sh:message "Checksum: spdx:checksumValue (M)" ;
                             sh:minCount 1 ;
                             sh:name "checksumValue"@en ;
                             sh:path spdx:checksumValue ;
                             sh:severity sh:Violation ],
-                        [ rdfs:comment "Trace: FR-1; FR-6"@en ;
-                            sh:description "Checksum algorithm (e.g. SHA-256)."@en ;
+                        [                             sh:description "Checksum algorithm (e.g. SHA-256)."@en ;
                             sh:maxCount 1 ;
                             sh:message "Checksum: spdx:algorithm (M)" ;
                             sh:minCount 1 ;
@@ -358,8 +339,7 @@
                 <https://w3id.org/nfdi4ing/profiles/e4c61cb8-52e4-4b18-9e53-e3a99ed87f95/> ;
             sh:path spdx:checksum ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: FR-1"@en ;
-            sh:datatype xsd:integer ;
+        [             sh:datatype xsd:integer ;
             sh:description "Size of the data file in bytes."@en ;
             sh:maxCount 1 ;
             sh:message "DataFile: dcat:byteSize (M)" ;
@@ -370,8 +350,7 @@
 
 <https://example.org/vibro/shape/Parameter> a sh:NodeShape ;
     rdfs:label "Parameter"@en ;
-    sh:property [ rdfs:comment "Trace: FR-9, FR-10"@en ;
-            sh:datatype xsd:string ;
+    sh:property [             sh:datatype xsd:string ;
             sh:description "Name of the setting (e.g. Frequency start)."@en ;
             sh:maxCount 1 ;
             sh:message "Parameter: dct:title (M)" ;
@@ -379,8 +358,7 @@
             sh:name "title"@en ;
             sh:path dct:title ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: FR-9, FR-10"@en ;
-            sh:description "Unit of the setting (QUDT unit IRI)."@en ;
+        [             sh:description "Unit of the setting (QUDT unit IRI)."@en ;
             sh:maxCount 1 ;
             sh:message "Parameter: m4i:hasUnit (M)" ;
             sh:minCount 1 ;
@@ -388,8 +366,7 @@
             sh:nodeKind sh:IRI ;
             sh:path m4i:hasUnit ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: FR-9, FR-10"@en ;
-            sh:description "Value of the setting."@en ;
+        [             sh:description "Value of the setting."@en ;
             sh:maxCount 1 ;
             sh:message "Parameter: m4i:hasNumericalValue (M)" ;
             sh:minCount 1 ;
@@ -400,8 +377,7 @@
 
 <https://example.org/vibro/shape/Procedure> a sh:NodeShape ;
     rdfs:label "Procedure"@en ;
-    sh:property [ rdfs:comment "Trace: FR-9, FR-10"@en ;
-            sh:class m4i:NumericalVariable ;
+    sh:property [             sh:class m4i:NumericalVariable ;
             sh:description "Settings of the method (e.g. frequency range, step, averages)."@en ;
             sh:message "Procedure: m4i:hasParameter (R)" ;
             sh:minCount 1 ;
@@ -409,7 +385,7 @@
             sh:node <https://example.org/vibro/shape/Parameter> ;
             sh:path m4i:hasParameter ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: categorical settings of the method; FR-9, FR-10"@en ;
+        [ rdfs:comment "categorical settings of the method"@en ;
             sh:datatype xsd:string ;
             sh:description "Method of acquisition and processing (e.g. FFT transfer function, H1 estimator)."@en ;
             sh:maxCount 1 ;
@@ -418,8 +394,7 @@
             sh:name "description"@en ;
             sh:path dct:description ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: FR-9"@en ;
-            sh:description "Standard the method follows (e.g. DIN EN ISO 10140-1)."@en ;
+        [             sh:description "Standard the method follows (e.g. DIN EN ISO 10140-1)."@en ;
             sh:message "Procedure: dct:conformsTo (O)" ;
             sh:name "conformsTo"@en ;
             sh:path dct:conformsTo ;
@@ -427,8 +402,8 @@
 
 <https://example.org/vibro/shape/RegistrationActivity> a sh:NodeShape ;
     rdfs:label "RegistrationActivity"@en ;
-    rdfs:comment "The activity that made a link: time and the tool or person responsible. Registration values, tolerances and check values stay in the output of the matching tool (FR-10, revised 28 Nov 2026)."@en ;
-    sh:property [ rdfs:comment "Trace: the tool (software agent) and any person who chose the element; FR-10"@en ;
+    rdfs:comment "The activity that made a link: time and the tool or person responsible. Registration values, tolerances and check values stay in the output of the matching tool ."@en ;
+    sh:property [ rdfs:comment "the tool (software agent) and any person who chose the element"@en ;
             sh:class prov:SoftwareAgent ;
             sh:description "Tool (and any person) that made the link."@en ;
             sh:message "RegistrationActivity: prov:wasAssociatedWith (M)" ;
@@ -436,7 +411,7 @@
             sh:name "wasAssociatedWith"@en ;
             sh:node [ a sh:NodeShape ;
                     rdfs:label "SoftwareAgent (inline)"@en ;
-                    sh:property [ rdfs:comment "Trace: tool that made the link: name; FR-10"@en ;
+                    sh:property [ rdfs:comment "tool that made the link: name"@en ;
                             sh:datatype xsd:string ;
                             sh:description "Name of the tool."@en ;
                             sh:maxCount 1 ;
@@ -445,7 +420,7 @@
                             sh:name "label"@en ;
                             sh:path rdfs:label ;
                             sh:severity sh:Warning ],
-                        [ rdfs:comment "Trace: where the tool is found; FR-10"@en ;
+                        [ rdfs:comment "where the tool is found"@en ;
                             sh:description "Where the tool can be found."@en ;
                             sh:maxCount 1 ;
                             sh:message "SoftwareAgent: schema:url (R)" ;
@@ -454,7 +429,7 @@
                             sh:nodeKind sh:IRI ;
                             sh:path schema:url ;
                             sh:severity sh:Warning ],
-                        [ rdfs:comment "Trace: tool version; FR-10"@en ;
+                        [ rdfs:comment "tool version"@en ;
                             sh:datatype xsd:string ;
                             sh:description "Version of the tool."@en ;
                             sh:maxCount 1 ;
@@ -463,7 +438,7 @@
                             sh:name "softwareVersion"@en ;
                             sh:path schema:softwareVersion ;
                             sh:severity sh:Warning ],
-                        [ rdfs:comment "Trace: author of the tool as ORCID where the person has one and agrees; FR-10"@en ;
+                        [ rdfs:comment "author of the tool as ORCID where the person has one and agrees"@en ;
                             sh:description "Author of the tool (ORCID where possible)."@en ;
                             sh:maxCount 1 ;
                             sh:message "SoftwareAgent: dct:creator (R)" ;
@@ -474,7 +449,7 @@
                             sh:severity sh:Warning ] ] ;
             sh:path prov:wasAssociatedWith ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: time the link was made; FR-6"@en ;
+        [ rdfs:comment "time the link was made"@en ;
             sh:datatype xsd:dateTime ;
             sh:description "Date and time the link was made."@en ;
             sh:maxCount 1 ;
@@ -487,8 +462,7 @@
 <https://example.org/vibro/shape/Sensor> a sh:NodeShape ;
     rdfs:label "Sensor"@en ;
     rdfs:comment "A sensor is typed sosa:Sensor (checked) and m4i:Tool (Metadata4Ing tool, added by the record builder; not required)."@en ;
-    sh:property [ rdfs:comment "Trace: FR-9"@en ;
-            sh:datatype xsd:string ;
+    sh:property [             sh:datatype xsd:string ;
             sh:description "Type of sensor (e.g. 3D laser Doppler vibrometer, force sensor)."@en ;
             sh:maxCount 1 ;
             sh:message "Sensor: dct:title (M)" ;
@@ -496,8 +470,7 @@
             sh:name "title"@en ;
             sh:path dct:title ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: FR-9"@en ;
-            sh:datatype xsd:string ;
+        [             sh:datatype xsd:string ;
             sh:description "Model and settings of the sensor."@en ;
             sh:maxCount 1 ;
             sh:message "Sensor: dct:description (R)" ;
@@ -508,7 +481,7 @@
 
 <https://example.org/vibro/shape/Specimen> a sh:NodeShape ;
     rdfs:label "Specimen"@en ;
-    sh:property [ rdfs:comment "Trace: the layer build-up of the specimen as tested (lab form); the IFC holds the build-up as modelled; FR-9"@en ;
+    sh:property [ rdfs:comment "the layer build-up of the specimen as tested (lab form); the IFC holds the build-up as modelled"@en ;
             sh:class mat:MaterialLayerSet ;
             sh:description "Layer build-up of the specimen as tested, front to back."@en ;
             sh:maxCount 1 ;
@@ -517,7 +490,7 @@
             sh:name "hasMaterialLayerSet"@en ;
             sh:node [ a sh:NodeShape ;
                     rdfs:label "MaterialLayerSet (inline)"@en ;
-                    sh:property [ rdfs:comment "Trace: the layers of the tested specimen; FR-9"@en ;
+                    sh:property [ rdfs:comment "the layers of the tested specimen"@en ;
                             sh:class mat:MaterialLayer ;
                             sh:description "The layers of the specimen."@en ;
                             sh:message "MaterialLayerSet: mat:hasMaterialLayer (M)" ;
@@ -525,7 +498,7 @@
                             sh:name "hasMaterialLayer"@en ;
                             sh:node [ a sh:NodeShape ;
                                     rdfs:label "MaterialLayer (inline)"@en ;
-                                    sh:property [ rdfs:comment "Trace: thickness of the layer in metres (mat:thickness is a datatype property: a number, unit fixed by the profile); FR-9"@en ;
+                                    sh:property [ rdfs:comment "thickness of the layer in metres (mat:thickness is a datatype property: a number, unit fixed by the profile)"@en ;
                                             sh:description "Thickness of the layer in metres (e.g. 0.1)."@en ;
                                             sh:maxCount 1 ;
                                             sh:message "MaterialLayer: mat:thickness (M)" ;
@@ -534,7 +507,7 @@
                                             sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] ) ;
                                             sh:path mat:thickness ;
                                             sh:severity sh:Violation ],
-                                        [ rdfs:comment "Trace: order of the layer, from 1, front to back as the form lists it; FR-9"@en ;
+                                        [ rdfs:comment "order of the layer, from 1, front to back as the form lists it"@en ;
                                             sh:datatype xsd:integer ;
                                             sh:description "Order of the layer, starting at 1 on the front face."@en ;
                                             sh:maxCount 1 ;
@@ -543,7 +516,7 @@
                                             sh:name "position"@en ;
                                             sh:path mat:position ;
                                             sh:severity sh:Violation ],
-                                        [ rdfs:comment "Trace: material of the layer as the laboratory form names it; FR-9"@en ;
+                                        [ rdfs:comment "material of the layer as the laboratory form names it"@en ;
                                             sh:datatype xsd:string ;
                                             sh:description "Material of the layer (e.g. plaster, CLT)."@en ;
                                             sh:maxCount 1 ;
@@ -556,8 +529,7 @@
                             sh:severity sh:Violation ] ] ;
             sh:path mat:hasMaterialLayerSet ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: FR-9"@en ;
-            sh:class qudt:QuantityValue ;
+        [             sh:class qudt:QuantityValue ;
             sh:description "Length (width) of the specimen as tested."@en ;
             sh:maxCount 1 ;
             sh:message "Specimen: bsdd:Length (R)" ;
@@ -566,7 +538,7 @@
             sh:node <https://example.org/vibro/shape/QuantityValue> ;
             sh:path bsdd:Length ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: thickness; FR-9"@en ;
+        [ rdfs:comment "thickness"@en ;
             sh:class qudt:QuantityValue ;
             sh:description "Thickness of the specimen as tested."@en ;
             sh:maxCount 1 ;
@@ -576,7 +548,7 @@
             sh:node <https://example.org/vibro/shape/QuantityValue> ;
             sh:path bsdd:Width ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: area mass; FR-9"@en ;
+        [ rdfs:comment "area mass"@en ;
             sh:class qudt:QuantityValue ;
             sh:description "Area mass of the specimen (kg/m²), if stated."@en ;
             sh:message "Specimen: qudt:quantityValue (O)" ;
@@ -585,8 +557,7 @@
                 <https://example.org/vibro/shape/QuantityValue> ;
             sh:path qudt:quantityValue ;
             sh:severity sh:Info ],
-        [ rdfs:comment "Trace: FR-9"@en ;
-            sh:class qudt:QuantityValue ;
+        [             sh:class qudt:QuantityValue ;
             sh:description "Height of the specimen as tested."@en ;
             sh:maxCount 1 ;
             sh:message "Specimen: bsdd:Height (R)" ;
@@ -595,7 +566,7 @@
             sh:node <https://example.org/vibro/shape/QuantityValue> ;
             sh:path bsdd:Height ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: added only when a link to a building element is made; FR-5, FR-9"@en ;
+        [ rdfs:comment "added only when a link to a building element is made"@en ;
             sh:description "The building element this specimen stands for (added when a link to a building model is made)."@en ;
             sh:maxCount 1 ;
             sh:message "Specimen: sosa:isSampleOf (R)" ;
@@ -607,7 +578,7 @@
 <https://example.org/vibro/shape/VibrationMeasurement> a sh:NodeShape ;
     rdfs:label "VibrationMeasurement"@en ;
     rdfs:comment "Parent profile: a measurement of a vibration quantity at one point, with its file, sensor, procedure and position. Specific measurement profiles narrow it (Preuss et al. 2024, inheritance)."@en ;
-    sh:property [ rdfs:comment "Trace: acquisition and processing; FR-9"@en ;
+    sh:property [ rdfs:comment "acquisition and processing"@en ;
             sh:class m4i:Method ;
             sh:description "How the values were acquired and processed (method and settings)."@en ;
             sh:message "VibrationMeasurement: sosa:usedProcedure (R)" ;
@@ -616,7 +587,7 @@
             sh:node <https://example.org/vibro/shape/Procedure> ;
             sh:path sosa:usedProcedure ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: campaign name + _P + three-digit point index (+ _R + two-digit run); FR-1"@en ;
+        [ rdfs:comment "campaign name + _P + three-digit point index (+ _R + two-digit run)"@en ;
             sh:datatype xsd:string ;
             sh:description "Name of the measurement point: test name + _P + three-digit point number (e.g. ..._P001)."@en ;
             sh:maxCount 1 ;
@@ -626,7 +597,7 @@
             sh:path dct:identifier ;
             sh:pattern "^.+_P[0-9]{3}(_R[0-9]{2})?$" ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: quantity kind of the values, one of the QUDT vibration quantity kinds; FR-3"@en ;
+        [ rdfs:comment "quantity kind of the values, one of the QUDT vibration quantity kinds"@en ;
             sh:description "What was measured: a vibration quantity (e.g. mechanical mobility, velocity, acceleration)."@en ;
             sh:in ( <http://qudt.org/vocab/quantitykind/MechanicalMobility> <http://qudt.org/vocab/quantitykind/MechanicalImpedance> <http://qudt.org/vocab/quantitykind/Displacement> <http://qudt.org/vocab/quantitykind/Velocity> <http://qudt.org/vocab/quantitykind/LinearVelocity> <http://qudt.org/vocab/quantitykind/Acceleration> <http://qudt.org/vocab/quantitykind/LinearAcceleration> <http://qudt.org/vocab/quantitykind/Force> ) ;
             sh:message "VibrationMeasurement: sosa:observedProperty (M)" ;
@@ -635,8 +606,7 @@
             sh:nodeKind sh:IRI ;
             sh:path sosa:observedProperty ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: FR-1"@en ;
-            sh:class dcat:Distribution ;
+        [             sh:class dcat:Distribution ;
             sh:description "The data file of this measurement point."@en ;
             sh:maxCount 1 ;
             sh:message "VibrationMeasurement: sosa:hasResult (M)" ;
@@ -645,8 +615,7 @@
             sh:node <https://example.org/vibro/shape/DataFile> ;
             sh:path sosa:hasResult ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: FR-9"@en ;
-            sh:class sosa:Sensor ;
+        [             sh:class sosa:Sensor ;
             sh:description "The sensors used (e.g. laser vibrometer, force sensor)."@en ;
             sh:message "VibrationMeasurement: sosa:madeBySensor (R)" ;
             sh:minCount 1 ;
@@ -654,7 +623,7 @@
             sh:node <https://example.org/vibro/shape/Sensor> ;
             sh:path sosa:madeBySensor ;
             sh:severity sh:Warning ],
-        [ rdfs:comment "Trace: the campaign record; FR-1"@en ;
+        [ rdfs:comment "the campaign record"@en ;
             sh:description "The campaign record this measurement belongs to."@en ;
             sh:maxCount 1 ;
             sh:message "VibrationMeasurement: dcat:inSeries (M)" ;
@@ -663,7 +632,7 @@
             sh:nodeKind sh:IRI ;
             sh:path dcat:inSeries ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: point in the laser frame; FR-5, FR-10"@en ;
+        [ rdfs:comment "point in the laser frame"@en ;
             sh:class geo:Geometry ;
             sh:description "Position of the measurement point, with the coordinate frame it refers to."@en ;
             sh:maxCount 1 ;
@@ -672,7 +641,7 @@
             sh:name "hasGeometry"@en ;
             sh:node [ a sh:NodeShape ;
                     rdfs:label "Geometry (inline)"@en ;
-                    sh:property [ rdfs:comment "Trace: point with the IRI of its frame; FR-5; FR-9; FR-10"@en ;
+                    sh:property [ rdfs:comment "point with the IRI of its frame"@en ;
                             sh:datatype geo:wktLiteral ;
                             sh:description "The point as WKT text, starting with the IRI of its coordinate frame."@en ;
                             sh:maxCount 1 ;
@@ -686,19 +655,17 @@
 
 <https://example.org/vibro/shape/TestContext> a sh:NodeShape ;
     rdfs:label "TestContext"@en ;
-    rdfs:comment "Room, excitation and condition of the test: three classes of the domain model (S2), one shape with a branch per class."@en ;
+    rdfs:comment "Room, excitation and condition of the test: three classes, one shape with a branch per class."@en ;
     sh:or ( [ rdfs:label "Room"@en ;
                 sh:class sosa:FeatureOfInterest ;
-                sh:property [ rdfs:comment "Trace: FR-9"@en ;
-                        sh:datatype xsd:string ;
+                sh:property [                         sh:datatype xsd:string ;
                         sh:description "Further description of the room."@en ;
                         sh:maxCount 1 ;
                         sh:message "Room: dct:description (O)" ;
                         sh:name "description"@en ;
                         sh:path dct:description ;
                         sh:severity sh:Info ],
-                    [ rdfs:comment "Trace: FR-9"@en ;
-                        sh:datatype xsd:string ;
+                    [                         sh:datatype xsd:string ;
                         sh:description "Name of the room (e.g. sender room, receiving room)."@en ;
                         sh:maxCount 1 ;
                         sh:message "Room: dct:title (R)" ;
@@ -706,7 +673,7 @@
                         sh:name "title"@en ;
                         sh:path dct:title ;
                         sh:severity sh:Warning ],
-                    [ rdfs:comment "Trace: volume; FR-9"@en ;
+                    [ rdfs:comment "volume"@en ;
                         sh:class qudt:QuantityValue ;
                         sh:description "Room volume."@en ;
                         sh:message "Room: qudt:quantityValue (R)" ;
@@ -717,7 +684,7 @@
                         sh:path qudt:quantityValue ;
                         sh:severity sh:Warning ] ] [ rdfs:label "Excitation"@en ;
                 sh:class sosa:Actuation ;
-                sh:property [ rdfs:comment "Trace: type and source; FR-9"@en ;
+                sh:property [ rdfs:comment "type and source"@en ;
                         sh:datatype xsd:string ;
                         sh:description "How the specimen was excited (e.g. shaker, loudspeaker) and where."@en ;
                         sh:maxCount 1 ;
@@ -727,8 +694,7 @@
                         sh:path dct:description ;
                         sh:severity sh:Warning ] ] [ rdfs:label "Condition"@en ;
                 sh:class sosa:Observation ;
-                sh:property [ rdfs:comment "Trace: FR-9"@en ;
-                        sh:description "Unit of the condition value."@en ;
+                sh:property [                         sh:description "Unit of the condition value."@en ;
                         sh:maxCount 1 ;
                         sh:message "Condition: qudt:hasUnit (M)" ;
                         sh:minCount 1 ;
@@ -736,8 +702,7 @@
                         sh:nodeKind sh:IRI ;
                         sh:path qudt:hasUnit ;
                         sh:severity sh:Violation ],
-                    [ rdfs:comment "Trace: FR-9"@en ;
-                        sh:description "Measured value of the condition."@en ;
+                    [                         sh:description "Measured value of the condition."@en ;
                         sh:maxCount 1 ;
                         sh:message "Condition: sosa:hasSimpleResult (M)" ;
                         sh:minCount 1 ;
@@ -745,8 +710,7 @@
                         sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] ) ;
                         sh:path sosa:hasSimpleResult ;
                         sh:severity sh:Violation ],
-                    [ rdfs:comment "Trace: FR-9"@en ;
-                        sh:description "Which ambient condition (temperature, relative humidity, air pressure)."@en ;
+                    [                         sh:description "Which ambient condition (temperature, relative humidity, air pressure)."@en ;
                         sh:maxCount 1 ;
                         sh:message "Condition: sosa:observedProperty (M)" ;
                         sh:minCount 1 ;
@@ -757,16 +721,14 @@
 
 <https://example.org/vibro/shape/QuantityValue> a sh:NodeShape ;
     rdfs:label "QuantityValue"@en ;
-    sh:property [ rdfs:comment "Trace: FR-9"@en ;
-            sh:description "Kind of quantity (QUDT quantity kind IRI), where asked for."@en ;
+    sh:property [             sh:description "Kind of quantity (QUDT quantity kind IRI), where asked for."@en ;
             sh:maxCount 1 ;
             sh:message "QuantityValue: qudt:hasQuantityKind (O; required where a quantity kind is asked for)" ;
             sh:name "hasQuantityKind"@en ;
             sh:nodeKind sh:IRI ;
             sh:path qudt:hasQuantityKind ;
             sh:severity sh:Info ],
-        [ rdfs:comment "Trace: FR-9"@en ;
-            sh:description "Numerical value."@en ;
+        [             sh:description "Numerical value."@en ;
             sh:maxCount 1 ;
             sh:message "QuantityValue: qudt:value (M)" ;
             sh:minCount 1 ;
@@ -774,8 +736,7 @@
             sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] ) ;
             sh:path qudt:value ;
             sh:severity sh:Violation ],
-        [ rdfs:comment "Trace: FR-9"@en ;
-            sh:description "Unit of the value (QUDT unit IRI)."@en ;
+        [             sh:description "Unit of the value (QUDT unit IRI)."@en ;
             sh:maxCount 1 ;
             sh:message "QuantityValue: qudt:hasUnit (M)" ;
             sh:minCount 1 ;
@@ -784,8 +745,7 @@
             sh:path qudt:hasUnit ;
             sh:severity sh:Violation ] .
 
-_:nb27cbf05713d44b88a2e528eb4174eaeb128 rdfs:comment "Trace: FR-9"@en ;
-    sh:description "Kind of quantity (QUDT quantity kind IRI), where asked for."@en ;
+_:nb27cbf05713d44b88a2e528eb4174eaeb128     sh:description "Kind of quantity (QUDT quantity kind IRI), where asked for."@en ;
     sh:maxCount 1 ;
     sh:message "QuantityValue: qudt:hasQuantityKind (M where the kind is asked for)" ;
     sh:minCount 1 ;

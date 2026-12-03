@@ -1,10 +1,9 @@
 # CQ: CQ4
-# FR: FR-4
 # Question: How was the record produced?
 # Expected: Generation time and the person responsible
 # Rows: campaign
 # Required: person
-# Declared: time=prov:endedAtTime
+# Recommended: time=prov:endedAtTime
 # Classes: Campaign record, Producing activity
 # Shapes: Campaign, Activity
 SELECT ?campaign ?person ?time WHERE {

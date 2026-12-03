@@ -1,5 +1,4 @@
 # CQ: CQ2
-# FR: FR-2
 # Question: How is each data file read?
 # Expected: Delimiter, header rows and columns per file
 # Rows: measurements

@@ -1,5 +1,4 @@
 # CQ: CQ5
-# FR: FR-5
 # Question: Which element does each measurement belong to, and which measurements belong to each element?
 # Expected: One element per measurement; for each element, its measurements and their number
 # Rows: measurements

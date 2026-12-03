@@ -15,7 +15,7 @@ def empty_context() -> dict[str, Any]:
     return {"test": None, "license": None, "creator": None, "temporal": None, "spatial": None, "conformsTo": [], "references": [],
             "activity": {"description": None, "ended": None, "responsible": None}, "specimen": None, "rooms": [], "excitation": None, "conditions": {},
             "sensors": [], "procedure": {"description": None, "conformsTo": [], "parameters": []},
-            "registration": dict(REGISTRATION_DEFAULT), "field_states": {}}
+            "registration": dict(REGISTRATION_DEFAULT)}
 
 
 def _num(text: Any) -> float | None:
@@ -61,6 +61,4 @@ def from_form(facts: dict[str, dict[str, Any]], base: dict[str, Any] | None = No
         ctx["excitation"] = {"description": str(val("excitation"))}
     if val("sketch"):
         ctx["references"] = [str(val("sketch"))]
-    ctx["field_states"].setdefault("dct:license", "absent")
-    ctx["field_states"].setdefault("prov:endedAtTime", "absent")
     return ctx

@@ -1,11 +1,10 @@
-"""Validation of v0.7 records against the NFDI4Ing variant of the profile.
+"""Validation of v0.7 records against the profile.
 
 Master: profile/v0.7/shapes_nfdi4ing.ttl (NFDI4Ing-style SHACL, named shapes).  Checks use the flat shapes derived from it,
 profile/v0.7/shapes_flat_validation.ttl (one result per field at its own level; the file-layout shapes and the reused SPDX
 Checksum constraints are included).  The table profile/v0.7/property_levels.csv lists each property with its level and its group
 (core, lab, association; only the groups whose nodes are present are checked); the levels are also shown in the attribute tables.
-M = mandatory (Violation), R = recommended (Warning), O = optional (Info). An R row may be declared absent or unresolved in the
-campaign record (ex:fieldState); such a result is reported as declared and is not a warning (FR-7)."""
+M = mandatory (Violation), R = recommended (Warning), O = optional (Info). A missing R value is a warning and the field is left out of the record."""
 from __future__ import annotations
 
 import csv
@@ -19,7 +18,7 @@ from vibro_ifc.v07.constants import compact, expand
 SH = Namespace("http://www.w3.org/ns/shacl#")
 TABLE = Path(__file__).resolve().parents[2] / "profile" / "v0.7" / "property_levels.csv"
 FLAT = Path(__file__).resolve().parents[2] / "profile" / "v0.7" / "shapes_flat_validation.ttl"
-PROFILE = "NFDI4Ing variant v0.7 (shapes_nfdi4ing.ttl)"
+PROFILE = "SLDV-IFC profile v0.7 (shapes_nfdi4ing.ttl)"
 _FLAT_CACHE: list[Graph] = []
 
 
@@ -108,18 +107,8 @@ def infer_roles(data: Graph) -> dict[Any, str]:
 
 # ---------------------------------------------------------------------------------- validation
 
-def declared_states(data: Graph) -> dict[str, str]:
-    """Field states the campaign record declares (ex:fieldState 'dct:license: absent'); the record is the source."""
-    out: dict[str, str] = {}
-    for o in data.objects(None, URIRef(expand("ex:fieldState"))):
-        path, _, state = str(o).partition(": ")
-        if state:
-            out[path.strip()] = state.strip()
-    return out
-
-
 def _flat_shapes(groups: set[str]) -> Graph:
-    """The flat shapes of the NFDI4Ing variant without the property shapes of groups the record does not have.  The group of a
+    """The flat shapes without the property shapes of groups the record does not have.  The group of a
     property shape is looked up in the table by its message 'Shape: prefix:property (L)'."""
     import re
     if not _FLAT_CACHE:
@@ -134,8 +123,8 @@ def _flat_shapes(groups: set[str]) -> Graph:
     return g
 
 
-def validate(data: Graph, field_states: dict[str, str] | None = None) -> dict[str, Any]:
-    """Validate a merged record graph; return counts and one row per result.  Declared states are read from the record."""
+def validate(data: Graph) -> dict[str, Any]:
+    """Validate a merged record graph; return counts and one row per result."""
     from pyshacl import validate as shacl_validate
 
     roles = infer_roles(data)
@@ -147,7 +136,6 @@ def validate(data: Graph, field_states: dict[str, str] | None = None) -> dict[st
         groups.add("association")
     shapes = _flat_shapes(groups)
     _, rgraph, _ = shacl_validate(data, shacl_graph=shapes, inference="none", abort_on_first=False, allow_warnings=True, advanced=True)
-    states = declared_states(data)
     rows = []
     for res in rgraph.objects(None, SH.result):
         sev = rgraph.value(res, SH.resultSeverity)
@@ -155,14 +143,9 @@ def validate(data: Graph, field_states: dict[str, str] | None = None) -> dict[st
         shape_name = str(rgraph.value(res, SH.sourceShape) or "")
         msg = str(rgraph.value(res, SH.resultMessage) or "")
         pcur = compact(str(path)) if path is not None else ""
-        declared = (pcur in states and str(sev).endswith("Warning")
-                    and compact(str(rgraph.value(res, SH.sourceConstraintComponent) or "")).endswith("MinCountConstraintComponent"))   # only R can be declared absent
         rows.append({"severity": str(sev).rsplit("#", 1)[-1], "focus": compact(str(rgraph.value(res, SH.focusNode))), "role": roles.get(rgraph.value(res, SH.focusNode), ""),
-                     "path": pcur, "message": msg, "declared": bool(declared), "state": states.get(pcur, "")})
-    counts = {"Violation": 0, "Warning": 0, "Info": 0, "declared": 0}
+                     "path": pcur, "message": msg})
+    counts = {"Violation": 0, "Warning": 0, "Info": 0}
     for r in rows:
-        if r["declared"]:
-            counts["declared"] += 1
-        else:
-            counts[r["severity"]] = counts.get(r["severity"], 0) + 1
+        counts[r["severity"]] = counts.get(r["severity"], 0) + 1
     return {"conforms": counts["Violation"] == 0, "counts": counts, "results": rows, "groups": sorted(groups), "nodes_checked": len(roles), "profile": PROFILE}

@@ -1,6 +1,6 @@
 """Evaluation of the profile: conformance (SHACL), fitness (competency questions as SPARQL) and change detection.
 
-The three checks read the records only. They test the profile against its own requirements (S1 to S3); they do not test the
+The three checks read the records only. They test the profile against its own requirements (competency questions and shapes); they do not test the
 viewer or the matcher code. Without an IFC, the questions that need the link are reported as not applicable, not as failed.
 """
 from __future__ import annotations
@@ -20,14 +20,14 @@ PREFIXES = "".join(f"PREFIX {k}: <{v}>\n" for k, v in CONTEXT.items())
 
 
 def load_cqs(directory: Path = CQ_DIR) -> list[dict[str, Any]]:
-    """Read the .rq files: header comments hold the question, expected answer, row rule, required variables and the trace to S2 and S3."""
+    """Read the .rq files: header comments hold the question, expected answer, row rule, required variables and the classes and shapes read."""
     out = []
     for path in sorted(directory.glob("CQ*.rq"), key=lambda p: int(re.sub(r"\D", "", p.stem))):
         text = path.read_text(encoding="utf-8")
         meta = {m[1].strip().lower(): m[2].strip() for m in re.finditer(r"^#\s*([A-Za-z]+):\s*(.*)$", text, re.M)}
         meta["query"] = text
         meta["required"] = [v.strip() for v in meta.get("required", "").split(",") if v.strip()]
-        meta["declared"] = dict(kv.split("=", 1) for kv in meta.get("declared", "").split(",") if "=" in kv)
+        meta["recommended"] = dict(kv.split("=", 1) for kv in meta.get("recommended", "").split(",") if "=" in kv)
         out.append(meta)
     return out
 
@@ -41,12 +41,11 @@ def graph_of(result: dict[str, Any]) -> Graph:
 
 
 def run_cqs(result: dict[str, Any]) -> list[dict[str, Any]]:
-    """Run each question over the records. Status: PASS, DECLARED (answered, with a field declared absent), FAIL, or N/A (needs an IFC)."""
+    """Run each question over the records. Status: PASS, PARTIAL (answered, but a recommended value is missing), FAIL, or N/A (needs an IFC)."""
     g = graph_of(result)
-    declared = {str(o) for o in g.objects(None, URIRef(CONTEXT["ex"] + "fieldState"))}
     out = []
     for cq in load_cqs():
-        row = {"CQ": cq["cq"], "FR": cq["fr"], "Question": cq["question"], "Expected": cq["expected"], "S2 classes": cq.get("classes", ""), "S3 shapes": cq.get("shapes", ""), "Rows": "", "Status": "", "Detail": ""}
+        row = {"CQ": cq["cq"], "Question": cq["question"], "Expected": cq["expected"], "Classes": cq.get("classes", ""), "Shapes": cq.get("shapes", ""), "Rows": "", "Status": "", "Detail": ""}
         if cq.get("needs") == "ifc" and not result["with_ifc"]:
             row.update(Status="N/A", Detail="built without an IFC: no link, so this question does not apply")
             out.append({**row, "table": []})
@@ -62,14 +61,14 @@ def run_cqs(result: dict[str, Any]) -> list[dict[str, Any]]:
             miss = sum(1 for t in table if t.get(var) in (None, "") or (var in ("columns", "rooms", "sensors", "count") and not t.get(var)))   # 0 is a value, except for counts
             if miss:
                 problems.append(f"{var} missing in {miss} row(s)")
-        for var, field in cq["declared"].items():
+        for var, field in cq["recommended"].items():
             if any(t.get(var) in (None, "") for t in table):
-                (decl if any(d.startswith(field) for d in declared) else problems).append(f"{var} ({field}) " + ("declared absent" if any(d.startswith(field) for d in declared) else "missing and not declared"))
+                decl.append(f"{var} ({field}) missing")
         if cq.get("needs") == "ifc" and not result["links"]:
             fit = (result["validation"] or {}).get("fit")
             problems = [f"no element locked (match: {result['match']['status'] if result['match'] else 'none'}), so no link to read" + (f"; IFC fit, {fit['severity']} ({fit['category']})" if fit else "")]
         row["Rows"] = f"{len(table)} of {want}"
-        row["Status"] = "FAIL" if problems else ("DECLARED" if decl else "PASS")
+        row["Status"] = "FAIL" if problems else ("PARTIAL" if decl else "PASS")
         row["Detail"] = "; ".join(problems + decl)
         out.append({**row, "table": table})
     return out
@@ -77,8 +76,8 @@ def run_cqs(result: dict[str, Any]) -> list[dict[str, Any]]:
 
 def conformance(result: dict[str, Any]) -> dict[str, Any]:
     c = result["validation"]["counts"]
-    return {"status": "PASS" if c["Violation"] == 0 else "FAIL", "violations": c["Violation"], "warnings": c["Warning"], "declared": c["declared"],
-            "detail": f"{c['Violation']} violation(s) (M), {c['Warning']} warning(s) (R), {c['declared']} declared absent; O is not reported"}
+    return {"status": "PASS" if c["Violation"] == 0 else "FAIL", "violations": c["Violation"], "warnings": c["Warning"],
+            "detail": f"{c['Violation']} violation(s) (M), {c['Warning']} warning(s) (R); O is not reported"}
 
 
 # --- change scenarios ---------------------------------------------------------------------------------------------

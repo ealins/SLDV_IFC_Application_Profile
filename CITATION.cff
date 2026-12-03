@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this application profile, please cite it as below."
-title: "SLDV–IFC Application Profile (NFDI4Ing variant)"
-version: "0.7.1"
-date-released: 2026-11-29
+title: "SLDV–IFC Application Profile"
+version: "0.7.2"
+date-released: 2026-12-03
 type: dataset
 authors:
   - family-names: Sapkota

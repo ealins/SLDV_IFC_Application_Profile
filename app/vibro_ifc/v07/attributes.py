@@ -1,6 +1,6 @@
-"""The attributes of the records as plain rows, arranged by the classes of the domain model (S2).
+"""The attributes of the records as plain rows, arranged by the classes of the domain model.
 
-Each row is: attribute, value, level (M, R or O from the description set) and state (present, declared absent, missing).
+Each row is: attribute, value, level (M, R or O from the description set) and state (present, missing, not stated).
 Nothing here is JSON: values are read from the record graph and written the way a person reads them.
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ CLASS_TERM = {
     "Link (selected point) > Producing activity (registration) > Procedure (registration) > Parameter (registration)": "m4i:NumericalVariable",
 }
 
-# How each class hangs in the S2 tree: what it depends on and the property that connects them (S2, relationships table).
+# How each class hangs in the dependency tree: what it depends on and the property that connects them.
 RELATION = {
     "Campaign record > Producing activity (test)": ("Campaign record", "prov:wasGeneratedBy"),
     "Campaign record > Producing activity (test) > Specimen": ("Producing activity (test)", "m4i:investigates"),
@@ -92,7 +92,7 @@ def class_terms(path: str) -> str:
     return "; ".join(f"{', '.join(ts)} ({v})" for v, ts in groups.items())
 
 
-# The tree of S2 (Figure 1): the campaign record with its test, the measurement with what it depends on, the link with what it depends on.
+# The dependency tree: the campaign record with its test, the measurement with what it depends on, the link with what it depends on.
 HIERARCHY = [
     "Overview",
     "Campaign record",
@@ -127,11 +127,6 @@ class View:
         self.r, self.g, self.lv = result, graph, _levels()
         self.test = result["test"]
         self.camp = URIRef(BASE + "campaign/" + self.test)
-        states = {}
-        for o in graph.objects(self.camp, URIRef(expand("ex:fieldState"))):
-            k, _, v = str(o).rpartition(": ")
-            states[k] = v
-        self.states = states
 
     # -- reading helpers
     def one(self, n, p):
@@ -169,8 +164,6 @@ class View:
     def row(self, attr, value, shape, prop):
         level = self.lv.get((shape, prop), "")
         voc = {"Vocabulary": vocabulary_of(prop), "Property": _prop_cell(prop)}
-        if prop in self.states and shape == "Campaign":
-            return {"Attribute": attr, **voc, "Value": "-", "Level": level, "State": f"declared {self.states[prop]}"}
         if value in (None, "", []):
             return {"Attribute": attr, **voc, "Value": "-", "Level": level, "State": "missing" if level in ("M", "R") else "not stated"}
         return {"Attribute": attr, **voc, "Value": value if isinstance(value, str) else str(value), "Level": level, "State": "present"}
@@ -196,7 +189,6 @@ class View:
                 self.row("Licence", self.text(c, "dct:license"), "Campaign", "dct:license"),
                 self.row("Points in the record", str(len(list(self.g.subjects(URIRef(expand("dcat:inSeries")), c)))), "Campaign", "^dcat:inSeries"),
                 self.row("Last changed", self.text(c, "dct:modified"), "Campaign", "dct:modified"),
-                self.row("Declared field states", "; ".join(f"{k}: {v}" for k, v in self.states.items()), "Campaign", "ex:fieldState"),
                 self.row("Produced by", self.label(act) or (self.text(act, "dct:description") or "")[:80] or None, "Campaign", "prov:wasGeneratedBy")]
 
     def activity(self):
@@ -246,7 +238,7 @@ class View:
         return rows
 
     def agent(self):
-        """The person responsible for the test (S2: Producing activity (test) carried out by Agent)."""
+        """The person responsible for the test (Producing activity (test) carried out by Agent)."""
         a = self._activity()
         ps = sorted(self.many(a, "prov:wasAssociatedWith"), key=str)
         return [self.row("Person responsible", self.label(p), "Activity", "prov:wasAssociatedWith") for p in ps] or [self.row("Person responsible", None, "Activity", "prov:wasAssociatedWith")]

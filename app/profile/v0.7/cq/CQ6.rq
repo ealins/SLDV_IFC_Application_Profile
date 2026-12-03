@@ -1,5 +1,4 @@
 # CQ: CQ6
-# FR: FR-6
 # Question: Which IFC state was linked?
 # Expected: IFC file, checksum, date and element fingerprint
 # Rows: links
